@@ -209,6 +209,37 @@
   @keyframes tw{0%,100%{opacity:1}50%{opacity:.5}}
   .jar.wob .art{animation:wob .5s ease-in-out}
   @keyframes wob{20%{transform:rotate(-6deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-3deg)}90%{transform:rotate(1deg)}}
+
+  /* 小特效：星星和彩纸 */
+  .fx{position:fixed;left:0;top:0;pointer-events:none;z-index:40;will-change:transform,opacity}
+  .fx.star{width:12px;height:12px;background:var(--fc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+  .fx.dot{width:7px;height:7px;border-radius:50%;background:var(--fc)}
+  .fx.bit{width:7px;height:12px;border-radius:2px;background:var(--fc)}
+  .jar.pick .art{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 55%,transparent))}
+  .rcheer{display:inline-block;margin:2px 0 0;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-size:14px;font-weight:700;letter-spacing:.05em;opacity:0;transform:scale(.6)}
+  .rcheer.on{animation:cheer .55s cubic-bezier(.3,1.7,.5,1) forwards}
+  @keyframes cheer{to{opacity:1;transform:scale(1)}}
+  /* 写字的地方：像一页本子 */
+  .tawrap textarea, .tawrap textarea:focus{border:1px solid color-mix(in srgb,var(--accent) 16%,var(--line));border-radius:18px;
+    background:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--accent) 11%,transparent) 31px 32px) 0 15px/100% 32px local,var(--card);
+    font-size:17px;line-height:32px;padding:16px 20px 44px;box-shadow:0 6px 22px -16px rgba(110,70,40,.35)}
+  .tawrap textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent),0 6px 22px -16px rgba(110,70,40,.35)}
+  .tawrap textarea::placeholder{color:color-mix(in srgb,var(--soft) 70%,transparent)}
+  /* 手机上：写字的几步一屏放下，不用上下滑 */
+  @media (max-width:560px){
+    body.writing .app{min-height:0;height:100vh;height:100dvh;padding-bottom:calc(12px + env(safe-area-inset-bottom));overflow:hidden}
+    body.writing.free .app{height:auto;min-height:100vh;overflow:visible}
+    body.writing .screen{padding-top:2.5vh;gap:12px;min-height:0}
+    body.writing .screen h2{font-size:23px}
+    body.writing .sub{font-size:14px;line-height:1.7}
+    body.writing .hero{width:40px;height:56px;margin-bottom:-4px}
+    body.writing .tawrap{min-height:0}
+    body.writing .tawrap textarea{min-height:0}
+    body.writing .foot{padding-top:6px}
+    body.writing .btn{min-height:48px;padding:13px 16px;font-size:16px}
+    body.kb .hero, body.kb .sub, body.kb .clash{display:none!important}
+    body.kb .screen{padding-top:6px}
+  }
   .ritual{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);display:none;
      flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;text-align:center}
   .ritual.on{display:flex;animation:in .4s ease}
@@ -217,6 +248,27 @@
   .rjar .art svg{width:100%;height:100%;display:block}
   .rjar .art .label{font-size:18px;padding:7px 12px}
   .fall{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;left:0;top:0;pointer-events:none}
+
+  .hrow{display:flex;align-items:flex-start;gap:12px;position:relative}
+  .qpop{position:absolute;right:0;top:78px;z-index:6;max-width:300px;max-height:50vh;overflow:auto;white-space:pre-wrap;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 10px 30px -14px rgba(60,40,30,.45);font-family:'Noto Serif SC','Songti SC',STSong,serif;font-size:15px;line-height:1.7;color:var(--ink);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .qpop.on{opacity:1;transform:none;pointer-events:auto}
+  .qpop::before{content:'';position:absolute;top:-7px;right:24px;width:12px;height:12px;background:var(--card);border-left:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-top:1px solid color-mix(in srgb,var(--accent) 35%,transparent);transform:rotate(45deg)}
+  .hl{flex:1;min-width:0}
+  .hl h2{margin-bottom:14px}
+  .qday{flex:0 0 auto;align-self:flex-start;width:62px;height:62px;margin-top:6px;border-radius:50%;border:1.5px dashed var(--accent);background:transparent;color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:'Noto Serif SC','Songti SC',STSong,serif;transform:rotate(-8deg);padding:0;transition:transform .2s}
+  .qday:hover{transform:rotate(-2deg) scale(1.05)}
+  .qday .q1{font-size:19px;line-height:1}
+  .qday .q2{font-size:11px;margin-top:3px;letter-spacing:.05em}
+  .qday.got{background:var(--accent);border:1.5px solid var(--accent);color:#fff;cursor:pointer}
+  .qday.got:hover{transform:rotate(-8deg)}
+  .qday.got .q1{font-size:14px}.qday.got .q2{display:none}
+  .qday.stamp{animation:qstamp .45s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes qstamp{0%{transform:rotate(-30deg) scale(1.6);opacity:0}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+  @media (max-width:430px){ .screen .hl h2{font-size:24px} .qday{width:54px;height:54px} .qday .q1{font-size:17px} .qpop{top:68px;max-width:230px;font-size:14px} }
+  .rquote{margin:10px auto 4px;max-width:340px;max-height:30vh;overflow:auto;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--card));opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+  .rquote.on{opacity:1;transform:none}
+  .rquote small{display:block;font-size:12px;color:var(--c);letter-spacing:.1em}
+  .ritual .rquote p{white-space:pre-wrap;margin:4px 0 0;color:var(--ink);font-size:16px;line-height:1.7}
   .ritual h3{font-size:24px;color:var(--accent)}
   .ritual p{font-size:15px;color:var(--soft);line-height:1.8}
   .trow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-width:420px;width:100%;font-size:16px}
@@ -313,6 +365,43 @@
   #nCard p{font-size:16px;line-height:1.85;white-space:pre-line}
   .ndrawn{font-size:13px!important;color:var(--soft);text-align:center;margin-bottom:10px}
   .nact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:22px}
+
+  .ntalk{margin-top:0}
+  #nCard > .nhead{padding-right:30px}
+  .nx{position:absolute;top:10px;right:12px;width:32px;height:32px;border:none;background:transparent;color:var(--soft);font-size:24px;line-height:1;cursor:pointer;border-radius:50%;z-index:2}
+  .nx:hover{background:color-mix(in srgb,var(--c,var(--accent)) 10%,transparent);color:var(--ink)}
+  .ticket{position:relative;height:22px;margin:22px -24px 6px}
+  .ticket::before{content:'';position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed color-mix(in srgb,var(--c,var(--accent)) 28%,#e6ddd3)}
+  .ticket::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 50%,#cfc3b9 11px,transparent 11.5px),radial-gradient(circle at 100% 50%,#cfc3b9 11px,transparent 11.5px)}
+  .ntin{position:relative}
+  .ntin textarea{min-height:64px!important;height:64px;padding-right:52px!important}
+  .ntsend{position:absolute;right:8px;bottom:10px;width:38px;height:38px;border-radius:50%;border:none;background:var(--c,var(--accent));color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center;padding:0 0 0 2px}
+  .ntsend:hover{filter:brightness(.93)}
+  .ntsend:disabled{opacity:.5;cursor:default}
+  .nfoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;margin-top:16px}
+  .nfoot span{color:var(--line)}
+  .nfoot .link{font-size:13px;padding:8px 6px;text-decoration:none;color:var(--soft)}
+  .nfoot .link:hover{color:var(--ink)}
+
+  .nthd{margin:0;text-align:center;font-size:13px;letter-spacing:.15em;color:var(--c,var(--accent))}
+  .ntbtn{display:block;margin:0 auto;border:1px solid var(--c,var(--accent));color:var(--c,var(--accent));background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-size:14px;cursor:pointer}
+  .ntlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .ntlist:empty{display:none}
+  .ntm{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.65}
+  .ntm small{display:block;font-size:11px;opacity:.7;margin-bottom:2px}
+  .ntm.now{align-self:flex-end;background:var(--c,var(--accent));color:#fff;border-bottom-right-radius:4px}
+  .ntm.then{align-self:flex-start;background:var(--t,var(--chip));color:var(--ink);border-bottom-left-radius:4px}
+  .ntm.wait{opacity:.6}
+  .ntbox{margin-top:12px}
+  .ntq{margin:4px 0 8px;font-size:14px;color:var(--soft);text-align:center}
+  .ntbox textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;background:var(--bg);color:var(--ink);resize:vertical}
+  .nterr{margin:4px 0 0;font-size:13px;color:#b4533f;min-height:0}
+  .ntact{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:8px}
+  .ntact .btn{padding:10px 16px;font-size:14px}
+  .ndel{color:var(--soft)}
+  .nconf{margin-top:16px;padding:14px;border-radius:14px;background:var(--chip);text-align:center}
+  .nconf p{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
+  .ndanger{background:#b4533f!important;border-color:#b4533f!important;color:#fff!important}
   .nact .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;font-size:15px}
   [hidden]{display:none!important}
   .clash-ov{position:fixed;inset:0;z-index:28;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(60,40,30,.3);backdrop-filter:blur(4px)}
@@ -350,6 +439,126 @@
   .rflab{font-size:13px;color:var(--accent);letter-spacing:2px;margin-bottom:8px}
   .rftext{font-size:19px;line-height:1.8;color:var(--ink);font-weight:700}
   .rfact{font-size:15px;line-height:1.8;color:#6a5c54;margin-top:10px}
+
+
+
+
+  /* ---------- 我的：数据存在哪 ---------- */
+  .stor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .stile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
+  .stile[aria-disabled="true"]{cursor:default;opacity:.6}
+  .stile .slogo{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff}
+  .stile b{font-size:15px}.stile small{font-size:12px;color:var(--soft)}
+  .stile.on{border:2px solid #7aa37a;padding:11px}.stile.on small{color:#5d8a5d}
+  .jchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .jchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13px;color:var(--ink);text-decoration:none;background:var(--card)}
+  .jchip i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+
+  /* ---------- 此刻我需要（工具） ---------- */
+  .tools{margin:8px 0 0}
+  .tools h3{font-size:17px;margin:0 0 2px}.tools>p{margin:0 0 12px;font-size:13px;color:var(--soft)}
+  .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tcard{border:none;border-radius:16px;padding:14px;background:var(--t);font:inherit;text-align:left;cursor:pointer;color:var(--d);display:flex;flex-direction:column;gap:4px;min-height:86px}
+  .tcard b{font-size:16px}.tcard span{font-size:12px;opacity:.8;line-height:1.5}
+  .titem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin-top:8px;font:inherit;color:var(--ink);cursor:pointer}
+  .titem .tt{flex:1}.titem b{display:block;font-size:15px}.titem small{font-size:12px;color:var(--soft)}
+  .titem em{font-style:normal;font-size:12px;color:var(--soft);flex:none}
+  .tplay{text-align:center;padding:10px 0 4px}
+  .tstep{font-size:19px;line-height:1.7;min-height:66px;margin:18px 4px 8px;color:var(--ink)}
+  .tcount{font-size:13px;color:var(--soft)}
+  .tdot{display:flex;gap:4px;justify-content:center;margin-top:10px}.tdot i{width:6px;height:6px;border-radius:50%;background:var(--line)}.tdot i.on{background:var(--c)}
+  .tbreath{width:120px;height:120px;margin:10px auto 0;border-radius:50%;background:var(--t);border:2px solid var(--c);transform:scale(.6);transition:transform 4s ease-in-out}
+  .tbreath.in{transform:scale(1);transition-duration:4s}.tbreath.out{transform:scale(.6);transition-duration:6s}
+  .tmore{display:block;margin:14px auto 0;border:none;background:none;font:inherit;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  /* ---------- 科普 ---------- */
+  .sci{margin:34px 0 10px}
+  .sci h3{font-size:17px;margin:0 0 2px}.sci>p{margin:0 0 12px;font-size:13px;color:var(--soft)}
+  .scir{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .scic{flex:none;width:200px;min-height:118px;scroll-snap-align:start;text-align:left;border:none;border-radius:16px;padding:14px;background:var(--t);font:inherit;color:var(--d);cursor:pointer;display:flex;flex-direction:column;gap:8px}
+  .scic small{font-size:12px;opacity:.85}.scic b{font-size:16px;line-height:1.45}
+  .scic span{margin-top:auto;font-size:12px;opacity:.75}
+  .scilink{display:block;margin:6px auto 0;border:none;background:none;font:inherit;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .psbox .sp{font-size:15.5px;line-height:1.9;color:var(--ink);margin:0 0 12px}
+  .psbox .ssrc{font-size:12px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin-top:14px;line-height:1.7}
+  /* ---------- 练习 ---------- */
+  .pq{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(90,60,40,.06)}
+  .pq h3{margin:0 0 4px;font-size:18px}.pq>p{margin:0 0 14px;color:var(--soft);font-size:14px}
+  .pqo{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fffdfa;border-radius:12px;padding:12px 14px;margin-top:8px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+  .pqo:hover{border-color:var(--accent)}
+  .phd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 4px}
+  .phd h3{margin:0;font-size:17px}.phd button{border:none;background:none;font:inherit;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .psub{margin:0 0 10px;font-size:13px;color:var(--soft);line-height:1.6}
+  .pbar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden;margin:0 0 12px}.pbar i{display:block;height:100%;background:var(--accent)}
+  .pday{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;margin-top:8px;font:inherit;color:var(--ink);cursor:pointer}
+  .pday .pn{flex:none;width:44px;font-size:12px;color:var(--soft)}
+  .pday .pt{flex:1;min-width:0;font-size:15px}
+  .pday .pm{flex:none;font-size:12px;color:var(--soft)}
+  .pday.today{border:2px solid var(--accent);padding:10px 11px}
+  .pday.done{opacity:.6}.pday.done .pm{color:#6f8f5a}
+  .scs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .scb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .scb[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+  .scl{margin-top:8px}
+  .scn{font-size:12px;color:var(--soft);margin:8px 2px 0;line-height:1.6}
+  .psheet{position:fixed;inset:0;z-index:29;display:none;align-items:flex-end;justify-content:center;background:rgba(60,40,30,.32)}
+  .psheet.on{display:flex}
+  .psbox{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom))}
+  @media (min-width:600px){.psheet{align-items:center}.psbox{border-radius:22px}}
+  .psbox .pk{font-size:12px;color:var(--accent);letter-spacing:1px}
+  .psbox h3{margin:6px 0 12px;font-size:21px}
+  .psbox .pdo{font-size:16px;line-height:1.85;color:var(--ink);margin:0 0 12px}
+  .psbox .pmore{font-size:14px;line-height:1.8;color:#6f5d53;background:var(--chip);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+  .psbox .pnote{font-size:13px;color:var(--soft);margin:12px 0 0;text-align:center;line-height:1.7}
+  .ptimer{font-size:40px;text-align:center;font-variant-numeric:tabular-nums;color:var(--accent);margin:6px 0}
+
+  .dlg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  .dlc{position:relative;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:104px}
+  .dlc b{font-size:15px}.dlc small{font-size:12px;color:var(--soft);line-height:1.5}
+  .dlc .dlb{margin-top:auto;height:4px;border-radius:2px;background:var(--chip);overflow:hidden}.dlc .dlb i{display:block;height:100%;background:var(--accent)}
+  .dlc .dln{font-size:11px;color:var(--soft)}
+  .dlc.cur{border:2px solid var(--accent);padding:11px}
+  .dlc .dlt{position:absolute;top:10px;right:10px;font-size:11px;color:var(--accent)}
+  .rlike{margin:6px 0 2px;font-size:14px;color:var(--soft)}
+  .rlike .lk{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;margin:6px 4px 0;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .rlike .lk[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+  /* ---------- 底部分页 ---------- */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:26;display:flex;justify-content:center;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar .tbi{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;font:inherit;font-size:12px;color:var(--soft);cursor:pointer;padding:6px 0}
+  .tabbar .tbi svg{width:22px;height:22px}
+  .tabbar .tbi[aria-current="page"]{color:var(--accent)}
+  body.writing .tabbar{display:none}
+  body:not(.writing) .screen.on{padding-bottom:84px}
+  .past{padding-bottom:96px}
+  .nopen{padding-bottom:90px}
+  #pastBtn{display:none!important}
+  body.tab-past #pBack,.tabpg .phead .back{visibility:hidden}
+  #manual{z-index:27}
+  .rv,.minebox{max-width:560px;margin:0 auto;padding:4px 22px 20px}
+  .rvsec{margin-top:26px}
+  .rvsec>h3{font-size:16px;margin:0 0 12px;color:var(--ink);display:flex;align-items:baseline;gap:8px}
+  .rvsec>h3 small{font-size:12px;color:var(--soft);font-weight:400}
+  .otd{display:block;width:100%;text-align:left;border:none;cursor:pointer;font:inherit;color:var(--ink);background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(90,60,40,.06);border-left:5px solid var(--c)}
+  .otd .otdk{font-size:12px;color:var(--c);letter-spacing:1px}
+  .otd b{display:block;font-size:17px;margin:6px 0 4px}
+  .otd p{margin:0;color:#6f5d53;font-size:14px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .bars{display:grid;gap:10px}
+  .bar{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:10px;font-size:14px}
+  .bar span{color:var(--ink)}
+  .bar i{display:block;height:12px;border-radius:6px;background:var(--c);min-width:4px;transition:width .6s}
+  .bar em{font-style:normal;color:var(--soft);font-size:13px;text-align:right}
+  .bar .trk{background:var(--chip);border-radius:6px}
+  .words{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:baseline}
+  .words span{color:var(--c);line-height:1.3}
+  .miles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mile{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 1px 0 var(--line);border:none;text-align:left;font:inherit;color:var(--ink);cursor:default}
+  .mile[data-go]{cursor:pointer}
+  .mile b{display:block;font-size:22px;font-family:var(--serif, inherit);color:var(--accent)}
+  .mile span{font-size:13px;color:var(--soft);line-height:1.5;display:block;margin-top:2px}
+  .rvempty{color:var(--soft);font-size:14px;line-height:1.8}
+  .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:none;background:none;font:inherit;color:var(--ink);font-size:16px;padding:15px 2px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none;cursor:pointer}
+  .mrow small{color:var(--soft);font-size:13px}
+  .mgroup{margin-top:22px}.mgroup>p{font-size:13px;color:var(--soft);margin:0 0 4px}
+  .mhelp{font-size:14px;line-height:1.85;color:#6f5d53;padding:4px 2px 10px}
   .mbook{display:flex;align-items:center;gap:14px;width:100%;margin-top:26px;text-align:left;border:none;cursor:pointer;font:inherit;color:var(--ink);
          background:#fffdf7;border-radius:14px;padding:14px 16px;box-shadow:0 2px 10px rgba(120,80,60,.07),0 0 0 1px var(--line)}
   .mbook:hover{box-shadow:0 6px 20px rgba(120,80,60,.12),0 0 0 1px var(--accent)}
@@ -509,9 +718,12 @@
   </div>
 
   <section class="screen on">
-    <h2>今天，想往哪个<em>瓶子</em>里<br>放一点东西？</h2>
-    <p class="slogan">多看见自己拥有的，就会幸福很多。</p>
+    <div class="hrow"><div class="hl"><h2>今天，想往哪个<em>瓶子</em>里<br>放一点东西？</h2>
+    <p class="slogan">多看见自己拥有的，就会幸福很多。</p></div>
+    <button class="qday" id="qDay" type="button" aria-label="抽一句今天的金句"><span class="q1">抽</span><span class="q2">今日一句</span></button><div class="qpop" id="qPop" role="status" aria-live="polite"></div></div>
     <div class="cabw" id="cabw"><div class="cab" id="types"></div></div><p class="mini" id="shelfNote" style="margin-top:10px"></p>
+    <section class="tools" id="toolBox" aria-label="此刻我需要"><h3>此刻我需要……</h3><p>几分钟就能做，难受、累、睡不着、不想动的时候用</p><div class="tgrid" id="toolGrid"></div></section>
+    <section class="sci" id="sciBox" aria-label="为什么写这些瓶子"><h3>为什么写这些瓶子</h3><p>每张 1 分钟读完 · 左右滑</p><div class="scir" id="sciRow"></div></section>
     <button class="mbook" id="manualBtn">
       <span class="mcover" aria-hidden="true"><i></i></span>
       <span class="mtxt"><b>我的使用说明书</b><small id="manualMeta">从你写下的所有日记里长出来</small></span>
@@ -532,6 +744,7 @@
     <div class="hero" aria-hidden="true"></div>
     <div class="hrow"><h2 id="phTitle">选一张<em>今天</em>的照片</h2></div>
     <p class="sub" id="phSub">不用好看，是今天的就好。</p>
+    <button class="scilink" id="sciLink" type="button">为什么写这个？</button>
     <div class="photo" id="photoBox">
       <div class="ptip"><b>点这里选照片</b><span>或把照片拖进来 · 复制后按 ⌘V / Ctrl+V</span></div>
       <input type="file" accept="image/*" multiple id="photoInput">
@@ -549,7 +762,7 @@
     <p class="sub" id="evHint"></p>
     <p class="aiwait" id="aiWait" hidden></p>
     <div class="tawrap"><textarea id="ev" placeholder="今天中午，我……"></textarea><button class="zfull" data-zen="ev" aria-label="沉浸式写作" data-tip="沉浸式写作"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div class="foot"><div class="two" id="n2wrap"><button class="btn" id="n2">下一步</button><button class="btn ghost" id="n2notion" hidden>保存进 Notion</button></div>
+    <div class="foot"><div class="two" id="n2wrap"><button class="btn" id="n2">下一步</button><button class="btn ghost" id="n2notion" hidden>放进瓶子</button></div>
       <button class="link clash" data-clash id="n2clash" hidden>和过往碰撞一下</button></div>
   </section>
 
@@ -559,7 +772,7 @@
     <p class="sub" id="feHint">感觉到了什么，想到了什么，身体有什么反应……想到哪写到哪。</p>
     <div class="tawrap"><textarea id="fe" placeholder="那一刻，我感觉……"></textarea><button class="zfull" data-zen="fe" aria-label="沉浸式写作" data-tip="沉浸式写作"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="foot">
-      <div class="two"><button class="btn" id="n3">生成我的卡片</button><button class="btn ghost" id="n3notion">保存进 Notion</button></div>
+      <div class="two"><button class="btn" id="n3">生成我的卡片</button><button class="btn ghost" id="n3notion">放进瓶子</button></div>
       <button class="link clash" data-clash>和过往碰撞一下</button>
     </div>
   </section>
@@ -599,7 +812,7 @@
     </div>
     <p class="mini" id="emoNote" hidden></p>
     <div class="foot">
-      <div class="two"><button class="btn" id="e1">生成我的卡片</button><button class="btn ghost" id="e1notion">保存进 Notion</button></div>
+      <div class="two"><button class="btn" id="e1">生成我的卡片</button><button class="btn ghost" id="e1notion">放进瓶子</button></div>
       <button class="link" id="emoAgain">换一张转念卡</button>
     </div>
   </section>
@@ -609,9 +822,12 @@
   <div class="rjar"><div class="art" id="rArt"></div><div class="fall" id="rFall"></div></div>
   <h3 id="rTitle">瓶子里又多了一束光</h3>
   <p id="rSub"></p>
+  <span class="rcheer" id="rCheer"></span>
+  <div class="rquote" id="rQuote"><small>送你一句</small><p></p></div>
   <div class="sync" id="rSync" aria-live="polite"></div>
   <div class="trow" id="rTitleRow" hidden></div>
   <p id="rState" style="font-size:13px"></p>
+  <div class="rlike" id="rLike" hidden></div>
   <div class="ract">
     <div class="two"><button class="btn" id="rClash">和过往碰撞一下</button><button class="btn ghost" id="rCard">看看我的卡片</button></div>
     <div class="rlinks"><button class="link" id="rBack">回到上一页</button><button class="link" id="rDone">放好了，回到瓶子</button></div>
@@ -639,8 +855,10 @@
     <div class="ncard">
       <div class="ntape"></div>
       <div id="nCard"></div>
-      <div class="nact"><button class="btn" id="nMake">导出图片</button><a class="btn ghost" id="nLink" target="_blank" rel="noopener">在 Notion 里打开</a></div>
-      <div class="nact" style="margin-top:6px"><button class="link" id="nAgain">再抽一张</button><button class="link" id="nClose">放回去</button></div>
+      <button class="nx" id="nClose" type="button" aria-label="放回去">×</button>
+      <div class="ntalk" id="nTalk"><div class="ticket" aria-hidden="true"></div><div class="ntlist" id="nTalkList"></div><div class="ntbox" id="nTalkBox"><p class="ntq" id="nTalkQ"></p><div class="ntin"><textarea id="nTalkIn" rows="2" placeholder="想对那天的自己说点什么都可以……" aria-describedby="nTalkErr"></textarea><button class="ntsend" id="nTalkSend" type="button" aria-label="发送">➤</button></div><p class="nterr" id="nTalkErr" aria-live="polite"></p></div></div>
+      <div class="nfoot"><button class="link" id="nMake">导出图片</button><span>·</span><a class="link" id="nLink" target="_blank" rel="noopener">在 Notion 里打开</a><span>·</span><button class="link" id="nAgain">再抽一张</button><span>·</span><button class="link ndel" id="nDel">删除</button></div>
+      <div class="nconf" id="nConf" hidden><p id="nConfTip"></p><div class="nact" style="margin-top:10px"><button class="btn ghost" id="nConfNo">先不删</button><button class="btn ndanger" id="nConfYes">删除这篇</button></div></div>
     </div>
   </div>
 </div>
@@ -670,46 +888,504 @@
     <div class="nact"><button class="btn" id="pcCopy">复制图片</button><button class="link" id="pcSave">下载</button><button class="link" id="pcClose">返回</button></div>
   </div>
 </div>
+<div class="past tabpg" id="review" role="region" aria-label="回顾">
+  <div class="phead"><button class="back on" tabindex="-1">‹</button><b>回顾</b><span style="width:70px"></span></div>
+  <div class="rv" id="rvBox"></div>
+</div>
+<div class="past tabpg" id="mine" role="region" aria-label="我的">
+  <div class="phead"><button class="back on" tabindex="-1">‹</button><b>我的</b><span style="width:70px"></span></div>
+  <div class="minebox" id="mineBox"></div>
+</div>
+<div class="past tabpg" id="practice" role="region" aria-label="练习">
+  <div class="phead"><button class="back on" tabindex="-1">‹</button><b>练习</b><span style="width:70px"></span></div>
+  <div class="rv" id="pracBox"></div>
+</div>
+<div class="psheet" id="pracSheet" role="dialog" aria-modal="true" aria-label="练习"><div class="psbox" id="pracCard"></div></div>
+<nav class="tabbar" id="tabbar" aria-label="主菜单">
+  <button class="tbi" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3l2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V8l2-2z M7 12h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>日记</button>
+  <button class="tbi" data-tab="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>练习</button>
+  <button class="tbi" data-tab="past"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h10a3 3 0 0 1 3 3v11H8a3 3 0 0 1-3-3z M9 9h6M9 13h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>过往</button>
+  <button class="tbi" data-tab="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>回顾</button>
+  <button class="tbi" data-tab="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>我的</button>
+</nav>
 <div class="toast" id="toast"></div>
 
 <script>
+/* 此刻日记卡 · 纯本地静态适配层（GitHub Pages 用）
+   由新包里的连接层 shim.js 精简而来：
+   - 保留：把日记卡本体的「Notion 连接」接到浏览器本地存储（记录存 localStorage，图片存 IndexedDB）
+   - 保留：书架功能（做一个新瓶子、整理书架、分层、储物柜），改为只存本机 localStorage
+   - 去掉：登录/注册、连接 Notion、游客 1 篇限制、7 天试用、激活码、所有 /api 与 /auth 请求 */
+(function(){
+  const LS_ROWS = 'dk_local_rows', LS_NAMES = 'dk_local_names', LS_SHELF = 'dk_shelf';
+
+  // ---------- 游客的本地存储 ----------
+  let dbp = null;
+  function idb(){
+    if(dbp) return dbp;
+    dbp = new Promise((ok, no) => { const q = indexedDB.open('dk_web', 1); q.onupgradeneeded = () => q.result.createObjectStore('att'); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+    return dbp;
+  }
+  async function attPut(id, v){ const db = await idb(); await new Promise(r => { const t = db.transaction('att', 'readwrite'); t.objectStore('att').put(v, id); t.oncomplete = r; t.onerror = r; }); }
+  async function attGet(id){ const db = await idb(); return new Promise(r => { const q = db.transaction('att').objectStore('att').get(id); q.onsuccess = () => r(q.result || null); q.onerror = () => r(null); }); }
+  async function attDel(id){ const db = await idb(); db.transaction('att', 'readwrite').objectStore('att').delete(id); }
+  const getRows = () => { try{ return JSON.parse(localStorage.getItem(LS_ROWS) || '[]'); }catch(e){ return []; } };
+  const setRows = rows => localStorage.setItem(LS_ROWS, JSON.stringify(rows));
+  const names = (() => { try{ return JSON.parse(localStorage.getItem(LS_NAMES) || '{}'); }catch(e){ return {}; } })();
+  const saveNames = () => { try{ localStorage.setItem(LS_NAMES, JSON.stringify(names)); }catch(e){} };
+  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const dateOf = r => { for(const k in r.props) if(/^date:.*:start$/.test(k)) return r.props[k] || ''; return ''; };
+
+  function localRowOut(r){
+    const o = { url: r.url };
+    for(const [k, v] of Object.entries(r.props)){
+      if(Array.isArray(v)) o[k] = v.filter(x => x && x.file_upload).map(x => `notion-file-block://local/${x.file_upload.id}?name=${encodeURIComponent(names[x.file_upload.id] || '')}`);
+      else o[k] = v;
+    }
+    return o;
+  }
+
+  // 记住每篇属于哪个瓶子（改标题时要用）
+  const typeOfUrl = {};
+
+  // ---------- 假装成 Claude 里的 Notion 连接 ----------
+  const keyOf = s => String(s || '').replace(/^view:\/\//, '');
+  const mcp = { async callTool(server, tool, input){
+    input = input || {};
+    if(tool === 'notion-query-data-sources'){
+      const d = input.data || {}, k = keyOf(d.view_url), size = d.page_size || 20;
+      const all = getRows().filter(r => r.k === k).sort((a, b) => dateOf(b).localeCompare(dateOf(a)));
+      const s = Number(d.start_cursor || 0), part = all.slice(s, s + size);
+      part.forEach(r => { typeOfUrl[r.url] = k; });
+      return { payload: { results: part.map(localRowOut), has_more: s + size < all.length, next_cursor: String(s + size) } };
+    }
+    if(tool === 'notion-create-attachment'){
+      const id = 'L' + rid();
+      await attPut(id, input.content); names[id] = input.filename; saveNames();
+      return { payload: { id, markdown_source: 'file-upload://' + id } };
+    }
+    if(tool === 'notion-create-pages'){
+      const k = input.parent && input.parent.data_source_id;
+      const pg = (input.pages || [])[0] || {};
+      const rows = getRows();
+      const id = rid(), url = 'local://entry-' + id;
+      rows.push({ id, k, url, props: fillFiles(pg.properties || {}, pg.content || ''), content: pg.content || '', at: Date.now() });
+      setRows(rows); typeOfUrl[url] = k;
+      return { pages: [{ url }] };
+    }
+    if(tool === 'notion-update-page' && input.command === 'insert_content'){
+      const url = input.page_id;
+      const rows = getRows(), r = rows.find(x => x.url === url);
+      if(r){ r.content = (r.content || '') + '\n\n' + input.content; setRows(rows); }
+      return {};
+    }
+    if(tool === 'notion-update-page'){
+      const url = input.page_id, props = input.properties || {}, title = Object.values(props)[0];
+      const rows = getRows(), r = rows.find(x => x.url === url);
+      if(r){ Object.assign(r.props, props); setRows(rows); }
+      return {};
+    }
+    if(tool === 'notion-delete-pages'){
+      const url = input.url;
+      setRows(getRows().filter(x => x.url !== url));
+      return {};
+    }
+    if(tool === 'notion-fetch'){
+      if(!input.talk) return {};
+      const url = input.id;
+      const r = getRows().find(x => x.url === url);
+      return { text: r ? (r.content || '') : '' };
+    }
+    if(tool === 'notion-get-file-content'){
+      const ref = String(input.file || '');
+      const lm = ref.match(/^notion-file-block:\/\/local\/([^?]+)/);
+      if(lm){ const t = await attGet(lm[1]); return { content: t ? [{ type: 'text', text: t }] : [] }; }
+      return { content: [] };
+    }
+    throw new Error('这个网页版还不支持：' + tool);
+  } };
+  // 成就、勇敢两个瓶子原来不往「照片」「卡片」栏里放图，这里从正文里补上，6 个瓶子就一样了
+  function fillFiles(props, content){
+    const out = Object.assign({}, props);
+    const ids = (String(content).match(/file-upload:\/\/([A-Za-z0-9-]+)/g) || []).map(x => x.replace('file-upload://', ''));
+    const ref = id => ({ type: 'file_upload', file_upload: { id } });
+    if(!out['照片']){ const ph = ids.filter(id => /^照片/.test(names[id] || '')); if(ph.length) out['照片'] = ph.map(ref); }
+    if(!out['卡片']){ const cd = ids.filter(id => /^卡片/.test(names[id] || '')); if(cd.length) out['卡片'] = cd.map(ref); }
+    return out;
+  }
+
+  // 下载图片
+  const downloads = { async save({ filename, data }){
+    const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  } };
+  window.claude = { use: async name => name === 'mcp' ? mcp : name === 'downloads' ? downloads : null };
+
+  // 存好之后那行小字 / 删除提示
+  window.dkDelTip = () => '确定删除这篇吗？它只存在这个浏览器里，删了就找不回来了。';
+  window.dkStateText = () => '已开启本地保存：日记和图片仅保存在当前浏览器里';
+  // 永远允许保存：没有游客篇数限制、试用期和激活码
+  window.dkBeforeSave = () => true;
+
+  // ---------- 界面：弹层与提示 ----------
+  const css = `
+  .dk-ov{position:fixed;inset:0;z-index:200;background:rgba(58,48,43,.38);display:none;align-items:flex-end;justify-content:center}
+  .dk-ov.on{display:flex}
+  .dk-sheet{width:100%;max-width:440px;background:var(--bg,#fdf8f3);border-radius:22px 22px 0 0;padding:26px 24px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(58,48,43,.15);color:var(--ink,#3a302b);font-family:inherit}
+  @media (min-width:600px){.dk-ov{align-items:center}.dk-sheet{border-radius:22px}}
+  .dk-sheet h3{margin:4px 0 8px;font-size:21px;line-height:1.35}
+  .dk-sheet p{margin:0 0 16px;color:#6f5d53;font-size:15px;line-height:1.7}
+  .dk-sheet .dk-jar{font-size:34px;line-height:1}
+  .dk-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:14px;padding:14px;font:inherit;font-size:16px;cursor:pointer;margin-top:10px;text-decoration:none}
+  .dk-btn.main{background:var(--accent,#c4654a);color:#fff}
+  .dk-btn.alt{background:var(--chip,#f5e9e1);color:var(--ink,#3a302b)}
+  .dk-btn[disabled]{opacity:.5;cursor:default}
+  .dk-btn small{font-size:12px;opacity:.75}
+  .dk-link{display:block;margin:14px auto 0;border:none;background:none;color:var(--soft,#9b8579);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .dk-in{width:100%;box-sizing:border-box;border:1px solid var(--line,#eadcd2);border-radius:12px;padding:13px 14px;font:inherit;font-size:17px;letter-spacing:2px;text-transform:uppercase;background:#fffdfa;color:var(--ink,#3a302b)}
+  .dk-err{min-height:20px;margin:8px 2px 0;color:#b4513a;font-size:13px}
+  .dk-meta{font-size:13px;color:var(--soft,#9b8579);margin:-6px 0 14px}
+  .dk-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:210;background:#3a302b;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;transition:opacity .3s;pointer-events:none}
+  .dk-note.on{opacity:1}
+  body.dk-local #rSync a,body.dk-local #nLink,body.dk-local #nLink + span,body.dk-local #cOpen{display:none!important}
+  body.dk-local a.cnt{pointer-events:none;cursor:default}
+  .dk-acc{background:var(--card,#fffdfa);border-radius:16px;padding:16px;box-shadow:0 1px 0 var(--line,#eadcd2)}
+  .dk-acc b{display:block;font-size:17px;color:var(--ink,#3a302b);word-break:break-all}.dk-acc span{display:block;font-size:13px;color:var(--soft,#9b8579);margin-top:4px;line-height:1.6}
+  .dk-shelfbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+  .dk-chip{border:1px dashed var(--line,#eadcd2);background:transparent;color:var(--soft,#9b8579);font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+  .dk-chip:hover{border-color:var(--soft,#9b8579);color:var(--ink,#3a302b)}
+  .dk-locker{margin:18px 4px 0;padding:14px;border-radius:14px;background:rgba(160,120,80,.07);border:1px solid var(--line,#eadcd2)}
+  .dk-locker-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.dk-locker-h b{font-size:15px;color:var(--ink,#3a302b)}.dk-locker-h span{font-size:12px;color:var(--soft,#9b8579)}
+  .dk-locker-row{display:flex;flex-wrap:wrap;gap:8px}
+  .dk-lk{display:flex;align-items:center;gap:6px;border:1px solid var(--line,#eadcd2);background:#fffdfa;border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;color:var(--ink,#3a302b);cursor:pointer}
+  .dk-lk i,.dk-arr-j i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+  .dk-lk small{color:var(--soft,#9b8579);font-size:12px}
+  .dk-sheet{max-height:88vh;overflow-y:auto}
+  .dk-lab{display:block;margin:12px 0 6px;font-size:13px;color:var(--soft,#9b8579)}
+  .dk-txt{width:100%;box-sizing:border-box;border:1px solid var(--line,#eadcd2);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px;background:#fffdfa;color:var(--ink,#3a302b)}
+  .dk-colors{display:flex;gap:10px;flex-wrap:wrap}
+  .dk-sw{width:30px;height:30px;border-radius:50%;border:none;cursor:pointer;padding:0}
+  .dk-sw.on{outline:2px solid var(--ink,#3a302b);outline-offset:3px}
+  .dk-layers{display:grid;gap:8px}
+  .dk-ly{text-align:left;border:1px solid var(--line,#eadcd2);background:#fffdfa;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer;color:var(--ink,#3a302b)}
+  .dk-ly b{font-size:15px;margin-right:8px}.dk-ly span{font-size:12px;color:var(--soft,#9b8579)}
+  .dk-ly.on{border:2px solid var(--ink,#3a302b);padding:9px 11px}
+  .dk-ly-new{border-style:dashed;color:var(--soft,#9b8579)}
+  .dk-arr-l{border:1px solid var(--line,#eadcd2);border-radius:14px;padding:10px 12px;margin-bottom:10px;background:#fffdfa}
+  .dk-arr-h{display:flex;gap:8px;align-items:center;margin-bottom:6px}.dk-arr-name{font-weight:600;padding:8px 10px}
+  .dk-arr-j{display:flex;align-items:center;gap:8px;padding:7px 2px;border-top:1px dashed var(--line,#eadcd2);font-size:15px}
+  .dk-arr-j span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dk-mini{border:1px solid var(--line,#eadcd2);background:#fff;border-radius:8px;padding:6px 9px;font:inherit;font-size:13px;color:var(--ink,#3a302b);cursor:pointer;flex:none}
+  .dk-arr-add{display:flex;gap:8px;align-items:center;margin-top:4px}
+  #n2clash,#rClash,[data-clash],#manualBtn,.clash-ov{display:none!important}`;
+  function mount(){
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    document.body.classList.add('dk-local');
+    const ov = document.createElement('div'); ov.className = 'dk-ov'; ov.id = 'dkOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="dk-sheet" id="dkSheet"></div>';
+    ov.addEventListener('click', e => { if(e.target === ov) closeGate(); });
+    document.body.appendChild(ov);
+    const note = document.createElement('div'); note.className = 'dk-note'; note.id = 'dkNote'; note.setAttribute('aria-live', 'polite');
+    document.body.appendChild(note);
+  }
+  function say(msg){ const n = document.getElementById('dkNote'); if(!n) return; n.textContent = msg; n.classList.add('on'); setTimeout(() => n.classList.remove('on'), 4200); }
+  let lastFocus = null;
+  function closeGate(){ const ov = document.getElementById('dkOv'); if(ov) ov.classList.remove('on'); if(lastFocus) try{ lastFocus.focus(); }catch(e){} }
+
+  // ================= 书架：自建瓶子、分层、储物柜（全部只存本机） =================
+  const DEFAULT_LAYERS = [
+    { id: 'light', name: '点亮我', sub: '给我能量的时刻', keys: ['happy', 'achieve', 'brave'] },
+    { id: 'see', name: '看见我', sub: '向内看的时刻', keys: ['hard', 'observe', 'feedback'] },
+  ];
+  // ================= 书架：自建瓶子、分层、储物柜 =================
+  const COLORS = ['#c4654a', '#a9772a', '#6f8f5a', '#5b7f86', '#4a6d8c', '#7d6b98', '#b85c7a', '#b0703c'];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function whenApp(fn){ const t = () => (window.TYPES && window.renderTypes && window.MIX) ? fn() : setTimeout(t, 80); t(); }
+  function mix(hex, to, f){
+    const a = hex.match(/\w\w/g).map(x => parseInt(x, 16)), b = to.match(/\w\w/g).map(x => parseInt(x, 16));
+    return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * f).toString(16).padStart(2, '0')).join('');
+  }
+  // 卡片上的小标题：取问题的第一小句，最多 10 个字
+  const shortQ = q => String(q || '').split(/[、，,。？?！!：:；;]/).map(x => x.trim()).filter(Boolean)[0]?.slice(0, 10) || '写下的内容';
+  let shelf = null;
+  function customType(k, c){
+    return { fields: ['名称', '日期', c.p1, c.p2, '编号', '照片'], titleKey: '名称', textKeys: [[c.p1, shortQ(c.q1)], [c.p2, shortQ(c.q2)]],
+      link: c.link || '', view: 'view://' + k, dateKey: 'date:日期:start', accent: c.color, deep: mix(c.color, '#000000', .12), tint: mix(c.color, '#ffffff', .85),
+      motif: 'custom', photoQ: ['选一张和', [c.name], '有关的照片'], name: c.name, moment: shortQ(c.q1), feel: shortQ(c.q2),
+      evQ: [[c.q1]], feelQ: [[c.q2]], hint: '想到哪写到哪，把当时的样子写下来就好。', feelHint: '想到哪写到哪。', feelPh: '我……',
+      ds: k, evProp: c.p1, feelProp: c.p2, foot: '多看见自己拥有的，就会幸福很多。', custom: true };
+  }
+  const clone = o => JSON.parse(JSON.stringify(o));
+  function readShelf(){
+    let sh = null; try{ sh = JSON.parse(localStorage.getItem(LS_SHELF) || 'null'); }catch(e){}
+    sh = sh && typeof sh === 'object' ? sh : {};
+    return { layers: Array.isArray(sh.layers) && sh.layers.length ? sh.layers : clone(DEFAULT_LAYERS),
+             archived: Array.isArray(sh.archived) ? sh.archived : [],
+             custom: sh.custom && typeof sh.custom === 'object' ? sh.custom : {} };
+  }
+  shelf = readShelf();
+  function registerCustom(sh){
+    for(const [k, c] of Object.entries(sh.custom || {})){
+      window.TYPES[k] = customType(k, c);
+      if(window.MIX) window.MIX[k] = { c2: mix(c.color, '#ffffff', .35), kinds: ['heart', 'star', 'sparkle', 'bubble', 'pebble'] };
+      if(window.MAIN) window.MAIN[k] = 'sparkle';
+      if(window.DESC) window.DESC[k] = c.q1; if(window.ITEM) window.ITEM[k] = '一颗星'; if(window.UNIT) window.UNIT[k] = '颗';
+    }
+  }
+  // 刷新页面时，日记卡一打开就要认得自建的瓶子（上次选中的可能就是它）
+  window.dkEarlyShelf = () => {
+    shelf = readShelf();
+    if(!Object.keys(shelf.custom).length) return;
+    registerCustom(shelf);
+  };
+  function applyShelf(next){
+    shelf = next;
+    try{ localStorage.setItem(LS_SHELF, JSON.stringify(shelf)); }catch(e){}
+    registerCustom(shelf);
+    const T = window.TYPES;
+    window.SHELVES = shelf.layers.map(l => ({ id: l.id, name: l.name, sub: l.sub || '', keys: l.keys.filter(k => T[k]) }));
+    window.DK_ARCHIVED = new Set(shelf.archived || []);
+    try{ window.renderTypes(); }catch(e){ console.log(e); }
+  }
+  // 整理书架：和原来服务端一样，漏掉的瓶子放回最后一层，收起的不留在层里
+  function saveShelf(draft){
+    const sh = readShelf();
+    const valid = new Set([...Object.keys(window.TYPES), ...Object.keys(sh.custom)]);
+    const seen = new Set();
+    const layers = (draft.layers || []).slice(0, 12).map((l, i) => ({
+      id: String(l.id || ('l' + i + Date.now().toString(36))).replace(/[^a-z0-9_-]/gi, '') || ('l' + i),
+      name: String(l.name || '').trim().slice(0, 10) || '新的一层', sub: String(l.sub || '').slice(0, 20),
+      keys: (l.keys || []).filter(k => valid.has(k) && !seen.has(k) && seen.add(k)),
+    }));
+    if(!layers.length) layers.push.apply(layers, clone(DEFAULT_LAYERS));
+    const archived = (draft.archived || []).filter(k => valid.has(k));
+    for(const k of valid) if(!seen.has(k) && !archived.includes(k)) layers[layers.length - 1].keys.push(k);
+    for(const l of layers) l.keys = l.keys.filter(k => !archived.includes(k));
+    applyShelf({ layers, archived, custom: sh.custom });
+  }
+  // 第一次渲染书架时，把存下的分层/储物柜应用上
+  let shelfApplied = false;
+  function applyStoredShelfOnce(){
+    if(shelfApplied) return; shelfApplied = true;
+    let has = false; try{ has = !!localStorage.getItem(LS_SHELF); }catch(e){}
+    if(has) applyShelf(readShelf());
+  }
+
+  // 书架下面：「做一个新瓶子」「整理书架」
+  window.dkAfterShelf = cab => {
+    applyStoredShelfOnce();
+    cab.querySelectorAll('a.cnt').forEach(a => { a.removeAttribute('href'); a.removeAttribute('target'); a.title = ''; });
+    const bar = document.createElement('div'); bar.className = 'dk-shelfbar';
+    const add = document.createElement('button'); add.type = 'button'; add.className = 'dk-chip'; add.textContent = '＋ 做一个新瓶子';
+    add.onclick = () => openJar();
+    const arr = document.createElement('button'); arr.type = 'button'; arr.className = 'dk-chip'; arr.textContent = '整理书架';
+    arr.onclick = () => openArrange();
+    bar.append(add, arr);
+    cab.appendChild(bar);
+  };
+
+  // 「我的」分页
+  window.dkMine = box => {
+    const group = title => { const g = document.createElement('div'); g.className = 'mgroup'; const p = document.createElement('p'); p.textContent = title; g.appendChild(p); box.appendChild(g); return g; };
+    const row = (g, left, right, fn) => {
+      const r = document.createElement('button'); r.className = 'mrow'; r.type = 'button'; r.onclick = fn;
+      const a = document.createElement('span'); a.textContent = left; const b = document.createElement('small'); b.textContent = right || '';
+      r.append(a, b); g.appendChild(r); return r;
+    };
+    const g1 = group('我的日记存在哪');
+    const card = document.createElement('div'); card.className = 'dk-acc';
+    const n = getRows().length;
+    const b1 = document.createElement('b'); b1.textContent = '保存在这个浏览器里';
+    const s1 = document.createElement('span'); s1.textContent = `日记和图片只存在你当前使用的这台设备、这个浏览器里，不会上传到任何地方（已写下 ${n} 篇）。换手机或清理浏览器数据前，记得先把卡片图片保存下来。`;
+    card.append(b1, s1);
+    g1.appendChild(card);
+    const g2 = group('书架');
+    row(g2, '做一个新瓶子', '›', () => openJar());
+    row(g2, '整理书架', '换层 · 收起 · 改名 ›', openArrange);
+    const sh = readShelf();
+    const arch = (sh.archived || []).filter(k => window.TYPES[k]);
+    if(arch.length){
+      const p = document.createElement('p'); p.textContent = `储物柜 · ${arch.length} 个瓶子，日记都还在`; p.style.marginTop = '16px'; g2.appendChild(p);
+      arch.forEach(k => {
+        const T = window.TYPES[k], c = (window.notionCount && window.notionCount[k]) || 0;
+        row(g2, T.name + (c ? ` · ${c} 篇` : ''), '拿回书架 ›', () => {
+          const next = clone(readShelf()); next.archived = next.archived.filter(x => x !== k);
+          (next.layers.find(l => l.keys.length < 5) || next.layers[next.layers.length - 1]).keys.push(k);
+          saveShelf(next); say(`${T.name}回到书架上了`); window.renderMine();
+        });
+      });
+    }
+    box.appendChild(window.helpBlock());
+  };
+
+  function sheet(html){
+    const ov = document.getElementById('dkOv'), sh = document.getElementById('dkSheet');
+    lastFocus = document.activeElement;
+    sh.innerHTML = html; ov.classList.add('on');
+    sh.scrollTop = 0;
+    const later = sh.querySelector('#dkLater'); if(later) later.onclick = closeGate;
+    const f = sh.querySelector('input, button'); if(f) setTimeout(() => f.focus(), 50);
+    return sh;
+  }
+  function colorPicker(cur){
+    return `<div class="dk-colors" role="radiogroup" aria-label="颜色">${COLORS.map(c => `<button type="button" role="radio" aria-checked="${c === cur}" aria-label="颜色 ${c}" class="dk-sw${c === cur ? ' on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>`;
+  }
+  function bindColors(sh, onPick){
+    sh.querySelectorAll('.dk-sw').forEach(b => b.onclick = () => {
+      sh.querySelectorAll('.dk-sw').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true'); onPick(b.dataset.c);
+    });
+  }
+
+
+  // 做一个新瓶子 / 改一个自建瓶子（只存在本机）
+  const colName = (q, other) => {
+    let n = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 30) || '写下的内容';
+    if(other && n === other) n = n + '（二）';
+    return n;
+  };
+  function openJar(editKey){
+    shelf = readShelf();
+    const c = editKey ? shelf.custom[editKey] : null;
+    let color = c ? c.color : COLORS[Math.floor(Math.random() * COLORS.length)];
+    const layers = shelf.layers;
+    const sh = sheet(`<h3>${c ? '改一改这个瓶子' : '做一个新瓶子'}</h3>
+      <p class="dk-meta" style="margin:0 0 14px">${c ? '日记都还在，改完名字和问题会一起更新。' : '它会出现在你的书架上，只保存在这个浏览器里。'}</p>
+      <label class="dk-lab" for="dkjN">名字（最多 8 个字）</label>
+      <input class="dk-txt" id="dkjN" maxlength="8" placeholder="比如：感恩日记" value="${esc(c ? c.name : '')}">
+      <p class="dk-lab">颜色</p>${colorPicker(color)}
+      <label class="dk-lab" for="dkjQ1">第一个问题：发生了什么</label>
+      <input class="dk-txt" id="dkjQ1" maxlength="60" placeholder="比如：今天想感谢谁、感谢什么？" value="${esc(c ? c.q1 : '')}">
+      <label class="dk-lab" for="dkjQ2">第二个问题：你的感受</label>
+      <input class="dk-txt" id="dkjQ2" maxlength="60" placeholder="比如：这让我感受到了什么？" value="${esc(c ? c.q2 : '')}">
+      ${c ? '' : `<p class="dk-lab">放在哪一层</p><div class="dk-layers" role="radiogroup" aria-label="放在哪一层">
+        ${layers.map((l, i) => `<button type="button" role="radio" aria-checked="${i === 0}" class="dk-ly${i === 0 ? ' on' : ''}" data-id="${esc(l.id)}"><b>${esc(l.name)}</b><span>${esc(l.sub || '')}</span></button>`).join('')}
+        <button type="button" role="radio" aria-checked="false" class="dk-ly dk-ly-new" data-id="__new"><b>＋ 新加一层</b></button>
+        <input class="dk-txt" id="dkjL" maxlength="10" placeholder="新的一层叫什么？比如：关系" hidden>
+      </div>`}
+      <p class="dk-err" id="dkjErr" aria-live="polite"></p>
+      <button class="dk-btn main" id="dkjOk">${c ? '改好了' : '做好了，放上书架'}</button>
+      <button class="dk-link" id="dkLater">算了</button>`);
+    bindColors(sh, v => { color = v; });
+    let layer = layers[0] && layers[0].id;
+    sh.querySelectorAll('.dk-ly').forEach(b => b.onclick = () => {
+      sh.querySelectorAll('.dk-ly').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true'); layer = b.dataset.id;
+      const ni = sh.querySelector('#dkjL'); ni.hidden = layer !== '__new'; if(!ni.hidden) ni.focus();
+    });
+    const err = sh.querySelector('#dkjErr');
+    ['#dkjN', '#dkjQ1', '#dkjQ2', '#dkjL'].forEach(id => { const el = sh.querySelector(id); if(el) el.oninput = () => { err.textContent = ''; }; });
+    const ok = sh.querySelector('#dkjOk');
+    ok.onclick = () => {
+      const name = sh.querySelector('#dkjN').value.trim(), q1 = sh.querySelector('#dkjQ1').value.trim(), q2 = sh.querySelector('#dkjQ2').value.trim();
+      const miss = !name ? '#dkjN' : !q1 ? '#dkjQ1' : !q2 ? '#dkjQ2' : null;
+      if(miss){ err.textContent = !name ? '先给瓶子起个名字' : '两个问题都写一下'; sh.querySelector(miss).focus(); return; }
+      const nl = layer === '__new' ? sh.querySelector('#dkjL').value.trim() : '';
+      if(layer === '__new' && !nl){ err.textContent = '新的一层起个名字'; sh.querySelector('#dkjL').focus(); return; }
+      const next = readShelf();
+      if(c){
+        const cc = next.custom[editKey];
+        const p1 = colName(q1), p2 = colName(q2, p1);
+        Object.assign(cc, { name, q1, q2, p1, p2, color });
+        applyShelf(next); closeGate(); say('改好了');
+        try{ window.applyType(); }catch(e){}
+      } else {
+        if(Object.keys(next.custom).length >= 30){ err.textContent = '瓶子太多啦，先收几个进储物柜吧'; return; }
+        const p1 = colName(q1), p2 = colName(q2, p1);
+        const key = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        next.custom[key] = { name, color, q1, q2, p1, p2, link: '' };
+        let ly = next.layers.find(l => l.id === layer);
+        if(!ly && layer === '__new'){ ly = { id: 'l' + Date.now().toString(36), name: nl.slice(0, 10) || '新的一层', sub: '', keys: [] }; next.layers.push(ly); }
+        if(!ly) ly = next.layers[next.layers.length - 1];
+        ly.keys.push(key);
+        applyShelf(next);
+        try{ window.notionCount[key] = 0; window.renderTypes(); }catch(e){}
+        closeGate(); say(`「${name}」放上书架了`);
+      }
+      try{ if($('mine') && $('mine').classList.contains('on')) window.renderMine(); }catch(e){}
+    };
+  }
+
+  // 整理书架
+  function openArrange(){
+    let draft = clone(shelf);
+    const T = window.TYPES;
+    const render = () => {
+      const opts = draft.layers.map((l, i) => `<option value="${i}">${esc(l.name)}</option>`).join('');
+      const sh = sheet(`<h3>整理书架</h3>
+        <p class="dk-meta" style="margin:0 0 14px">换层、收进储物柜都只是换个地方放，日记一篇不少。</p>
+        ${draft.layers.map((l, li) => `<div class="dk-arr-l">
+          <div class="dk-arr-h"><input class="dk-txt dk-arr-name" data-li="${li}" maxlength="10" value="${esc(l.name)}" aria-label="这一层的名字">
+          ${l.keys.length ? '' : `<button type="button" class="dk-mini" data-rmlayer="${li}">删掉这一层</button>`}</div>
+          ${l.keys.map(k => `<div class="dk-arr-j" style="--c:${T[k].accent}"><i></i><span>${esc(T[k].name)}</span>
+            <select class="dk-mini" data-move="${k}" aria-label="把${esc(T[k].name)}换到哪一层">${opts.replace(`value="${li}"`, `value="${li}" selected`)}</select>
+            ${T[k].custom ? `<button type="button" class="dk-mini" data-edit="${k}">改</button>` : ''}
+            <button type="button" class="dk-mini" data-arch="${k}">收起</button></div>`).join('') || '<p class="dk-meta" style="margin:6px 0">这一层还空着</p>'}
+        </div>`).join('')}
+        <div class="dk-arr-add"><input class="dk-txt" id="dkNewL" maxlength="10" placeholder="新加一层，比如：身体"><button type="button" class="dk-mini" id="dkAddL">加上</button></div>
+        ${draft.archived.length ? `<p class="dk-lab" style="margin-top:16px">储物柜</p>${draft.archived.map(k => `<div class="dk-arr-j" style="--c:${T[k].accent}"><i></i><span>${esc(T[k].name)}</span><button type="button" class="dk-mini" data-back="${k}">拿回书架</button></div>`).join('')}` : ''}
+        <p class="dk-err" id="dkArrErr" aria-live="polite"></p>
+        <button class="dk-btn main" id="dkArrOk">好了</button>
+        <button class="dk-link" id="dkLater">不改了</button>`);
+      const keep = () => sh.querySelectorAll('.dk-arr-name').forEach(inp => { draft.layers[inp.dataset.li].name = inp.value.trim() || draft.layers[inp.dataset.li].name; });
+      sh.querySelectorAll('[data-move]').forEach(sel => sel.onchange = () => { keep(); const k = sel.dataset.move; draft.layers.forEach(l => l.keys = l.keys.filter(x => x !== k)); draft.layers[sel.value].keys.push(k); render(); });
+      sh.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => { keep(); const k = b.dataset.arch; draft.layers.forEach(l => l.keys = l.keys.filter(x => x !== k)); draft.archived.push(k); render(); });
+      sh.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { keep(); const k = b.dataset.back; draft.archived = draft.archived.filter(x => x !== k); draft.layers[draft.layers.length - 1].keys.push(k); render(); });
+      sh.querySelectorAll('[data-rmlayer]').forEach(b => b.onclick = () => { keep(); if(draft.layers.length > 1){ draft.layers.splice(Number(b.dataset.rmlayer), 1); render(); } });
+      sh.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openJar(b.dataset.edit));
+      sh.querySelector('#dkAddL').onclick = () => { keep(); const v = sh.querySelector('#dkNewL').value.trim(); if(!v){ sh.querySelector('#dkArrErr').textContent = '新的一层起个名字'; sh.querySelector('#dkNewL').focus(); return; } draft.layers.push({ id: 'l' + Date.now().toString(36), name: v, sub: '', keys: [] }); render(); };
+      sh.querySelector('#dkNewL').oninput = () => { sh.querySelector('#dkArrErr').textContent = ''; };
+      sh.querySelector('#dkArrOk').onclick = async () => {
+        keep(); const ok = sh.querySelector('#dkArrOk'); ok.disabled = true; ok.textContent = '正在摆好…';
+        try{ saveShelf(draft); closeGate(); say('书架整理好了'); try{ window.renderMine(); }catch(e){} }
+        catch(e){ sh.querySelector('#dkArrErr').textContent = '没保存成功，再试一次'; ok.disabled = false; ok.textContent = '好了'; }
+      };
+    };
+    render();
+  }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape'){ const ov = document.getElementById('dkOv'); if(ov && ov.classList.contains('on')) closeGate(); } });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();
+
+</script>
+<script>
 window.LABEL_MODE = 'band';
 window.PILE = false;
-const TYPES = {
-  happy:   { fields:['名称','日期','幸福瞬间','我的感受','编号','照片'], titleKey:'名称', textKeys:[['幸福瞬间','幸福瞬间'],['我的感受','我的感受']], link:'', view:'', dateKey:'date:日期:start', accent:'#c4654a', deep:'#b85c44', tint:'#fbe7dc', motif:'sun', photoQ:['选一张今天让你感到',['幸福'],'的照片'], name:'幸福日记', moment:'幸福瞬间', feel:'我的感受', ds:'', evProp:'幸福瞬间',
+const TYPES = window.TYPES = {
+  happy:   { fields:['名称','日期','幸福瞬间','我的感受','编号','照片'], titleKey:'名称', textKeys:[['幸福瞬间','幸福瞬间'],['我的感受','我的感受']], link:'', view:'view://happy', dateKey:'date:日期:start', accent:'#c4654a', deep:'#b85c44', tint:'#fbe7dc', motif:'sun', photoQ:['选一张今天让你感到',['幸福'],'的照片'], name:'幸福日记', moment:'幸福瞬间', feel:'我的感受', ds:'happy', evProp:'幸福瞬间',
              hint:'留意今天让你觉得美好的一个瞬间：一种气味、一口味道、一束光、一句话。写下它是什么，在哪里，和谁。',
              foot:'心情烦躁时，看看周围的世界，重建与当下的连接吧' },
-  achieve: { fields:['Name','Date','详细/心情','领域'], titleKey:'Name', textKeys:[['详细/心情','详细']], tagKey:'领域', link:'', view:'', dateKey:'date:Date:start', dateProp:'Date', accent:'#a9772a', deep:'#97691f', tint:'#f7ecd4', motif:'sprout', photoQ:['选一张今天让你觉得',['很有成就'],'的照片'], name:'成就日记', moment:'成就时刻', feel:'我的感受', ds:'', achieve:true,
+  achieve: { fields:['Name','Date','详细/心情','领域'], titleKey:'Name', textKeys:[['详细/心情','详细']], tagKey:'领域', link:'', view:'view://achieve', dateKey:'date:Date:start', dateProp:'Date', accent:'#a9772a', deep:'#97691f', tint:'#f7ecd4', motif:'sprout', photoQ:['选一张今天让你觉得',['很有成就'],'的照片'], name:'成就日记', moment:'成就时刻', feel:'我的感受', ds:'achieve', achieve:true,
              hint:'今天完成了什么？再小也算：一件拖了很久的事、一次主动开口、一个做出来的东西。写下你做了什么。',
              foot:'每一件小小的完成，都在悄悄长成你' },
-  brave:   { fields:['Name','日期','当时哪里没把握','实际迈出的那一步','当时的心情'], titleKey:'Name', textKeys:[['当时哪里没把握','没把握的'],['实际迈出的那一步','勇敢时刻'],['当时的心情','结果和感受']], link:'', view:'', dateKey:'date:日期:start', window:true, accent:'#4a6d8c', deep:'#3d5f7e', tint:'#e3ebf2', motif:'window', photoQ:['选一张今天让你觉得',['很勇敢'],'的照片'], name:'勇敢日记', moment:'勇敢时刻', feel:'结果和感受', feelQ:[['结果'],'怎么样？那一刻的',['感受'],'是什么？'], feelHint:'你有什么想法？想到哪写到哪。', feelPh:'结果是……', ds:'',
+  brave:   { fields:['Name','日期','当时哪里没把握','实际迈出的那一步','当时的心情'], titleKey:'Name', textKeys:[['当时哪里没把握','没把握的'],['实际迈出的那一步','勇敢时刻'],['当时的心情','结果和感受']], link:'', view:'view://brave', dateKey:'date:日期:start', window:true, accent:'#4a6d8c', deep:'#3d5f7e', tint:'#e3ebf2', motif:'window', photoQ:['选一张今天让你觉得',['很勇敢'],'的照片'], name:'勇敢日记', moment:'勇敢时刻', feel:'结果和感受', feelQ:[['结果'],'怎么样？那一刻的',['感受'],'是什么？'], feelHint:'你有什么想法？想到哪写到哪。', feelPh:'结果是……', ds:'brave',
              hint:'今天有没有一个"有点怕，但还是做了"的时刻？写下当时的情境，和你迈出的那一步。',
              foot:'勇敢不是不害怕，而是害怕时依然向前一步' },
   hard:    { fields:['名称','日期','事实','我在想什么','情绪命名','转念卡','编号','照片'], titleKey:'名称',
              textKeys:[['事实','事实'],['我在想什么','我在想什么'],['情绪命名','情绪命名'],['转念卡','转念卡']],
-             link:'', view:'', dateKey:'date:日期:start', hard:true,
+             link:'', view:'view://hard', dateKey:'date:日期:start', hard:true,
              accent:'#7d6b98', deep:'#6a5986', tint:'#ece7f3', motif:'rain',
              photoQ:['选一张能代表',['此刻'],'的照片'], name:'难受日记', moment:'事实', feel:'我在想什么',
              feelQ:['我在想什么？',['情绪'],'在提醒我什么？'], feelHint:'我在想什么？我的情绪是什么？它在提醒着我什么？想到哪写到哪。', feelPh:'我在想……',
-             ds:'', evProp:'事实',
+             ds:'hard', evProp:'事实',
              hint:'只写客观事实：像摄像机一样，记下时间、地点、谁、说了什么、做了什么。先不评价，也先不解释。',
              foot:'难受的时候，先停下来，看见它就好' },
   observe: { fields:['名称','日期','观察','新认识','编号','照片'], titleKey:'名称', textKeys:[['观察','观察'],['新认识','新认识']],
-             link:'', view:'', dateKey:'date:日期:start',
+             link:'', view:'view://observe', dateKey:'date:日期:start',
              accent:'#5b7f86', deep:'#4b6d74', tint:'#e3edef', motif:'ripple',
              photoQ:['选一张让你',['有所发现'],'的照片'], name:'观察日记', moment:'观察', feel:'新认识', feelProp:'新认识',
              feelQ:['这让我对自己有了什么',['新认识'],'？'], feelHint:'不用评判好坏，只是看见：原来我是这样的。', feelPh:'原来我……',
-             ds:'', evProp:'观察',
+             ds:'observe', evProp:'观察',
              hint:'我注意到了什么？当时在做什么，看见了自己的什么反应、习惯或选择？平静地记下来就好。',
              foot:'看见本身，就是改变的开始' },
   feedback:{ fields:['名称','日期','来源','我看见了','编号','照片'], titleKey:'名称',
              textKeys:[['我看见了','我看见了'],['来源','来源']],
-             link:'', view:'', dateKey:'date:日期:start', feedback:true,
+             link:'', view:'view://feedback', dateKey:'date:日期:start', feedback:true,
              accent:'#b0703c', deep:'#9a6032', tint:'#f6e9da', motif:'window',
              photoQ:['放一张别人给你',['反馈'],'的截图'], name:'他人反馈', moment:'来源', feel:'我看见了', feelProp:'我看见了',
              evQ:['这个反馈是',['从哪里来'],'的？'],
              feelQ:['这个反馈让我',['看见'],'了什么？'], feelHint:'我的第一反应是什么？认不认同？看见了自己的哪一面？', feelPh:'我看见……',
-             ds:'', evProp:'来源',
+             ds:'feedback', evProp:'来源',
              hint:'谁给的？当时发生了什么，为什么会有这个反馈？写下来，以后可以回头追溯。',
              foot:'别人眼里的我，也是我的一面镜子' }
 };
@@ -754,7 +1430,7 @@ function hash(i,k){ const x = Math.sin(i*12.9898 + k*78.233)*43758.5453; return 
 let jarSeq = 0;
 const CAP = 100;               // 装满需要的条数
 const SHOW = 30;               // 瓶子里最多画多少个小东西
-const MIX = {                  // 每个瓶子里装什么
+const MIX = window.MIX = {                  // 每个瓶子里装什么
   happy:   { c2:'#e98a8a', kinds:['heart','heart','heart','star','bubble'] },
   achieve: { c2:'#e3b450', kinds:['star','star','star','sparkle','bubble'] },
   brave:   { c2:'#86aacb', kinds:['sparkle','star','bubble','bubble','heart'] },
@@ -794,7 +1470,7 @@ function itemShape(k, i, x, y, r, gid, extra){
   return `<path ${tf} d="M0 5 C-7 0 -6.5 -5.5 -3.2 -5.5 C-1.4 -5.5 -.4 -4.4 0 -3.3 C.4 -4.4 1.4 -5.5 3.2 -5.5 C6.5 -5.5 7 0 0 5 Z" fill="${c}"${ex}/>`;
 }
 function glowDef(k, gid){ return ''; }
-const MAIN = { happy:'heart', achieve:'star', brave:'sparkle', hard:'drop', observe:'ring', feedback:'heart' };
+const MAIN = window.MAIN = { happy:'heart', achieve:'star', brave:'sparkle', hard:'drop', observe:'ring', feedback:'heart' };
 function iconSvg(k){
   const c = TYPES[k].accent, kind = MAIN[k];
   const d = kind==='star' ? 'M0 -6 L1.8 -1.9 L6 -1.9 L2.6 .9 L3.8 5.4 L0 2.8 L-3.8 5.4 L-2.6 .9 L-6 -1.9 L-1.8 -1.9 Z'
@@ -932,7 +1608,8 @@ const store = {
 };
 
 const $ = id => document.getElementById(id);
-let type = store.get('type','happy');
+if(window.dkEarlyShelf) window.dkEarlyShelf();
+let type = store.get('type','happy'); if(!TYPES[type]) type = 'happy';
 let photo = null; // 第一张（HTMLImageElement），兼容旧代码
 let photos = [];  // 多张：{ img, file, url }
 const MAXP = 9;
@@ -945,20 +1622,20 @@ function todayStr(){
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
 }
 function countOf(t){ return store.get('count:'+t, 0); }
-const notionCount = {};
+const notionCount = window.notionCount = {};
 function shown(t){ return (t in notionCount) ? notionCount[t] : countOf(t); }
 
 const IMG = { happy:'一束光', achieve:'一棵小苗', brave:'一扇推开的窗' };
-const DESC = { happy:'一个让你觉得美好的瞬间', achieve:'今天完成的一件事，再小也算', brave:'一个有点怕、但还是做了的时刻', hard:'一个让你难受的时刻', observe:'一个对自己的新发现', feedback:'别人眼里的我' };
-const ITEM = { happy:'一束光', achieve:'一颗星', brave:'一颗心', hard:'一滴雨', observe:'一颗石子', feedback:'一封信' };
-const UNIT = { happy:'束', achieve:'颗', brave:'颗', hard:'滴', observe:'颗', feedback:'封' };
+const DESC = window.DESC = { happy:'一个让你觉得美好的瞬间', achieve:'今天完成的一件事，再小也算', brave:'一个有点怕、但还是做了的时刻', hard:'一个让你难受的时刻', observe:'一个对自己的新发现', feedback:'别人眼里的我' };
+const ITEM = window.ITEM = { happy:'一束光', achieve:'一颗星', brave:'一颗心', hard:'一滴雨', observe:'一颗石子', feedback:'一封信' };
+const UNIT = window.UNIT = { happy:'束', achieve:'颗', brave:'颗', hard:'滴', observe:'颗', feedback:'封' };
 function labelEl(name){
   const l = document.createElement('div'); l.className = 'label';
   l.append(name.slice(0,2), document.createElement('br'), name.slice(2));
   return l;
 }
 // 橱柜：每一排是一个分类，一排最多 5 个瓶子
-const SHELVES = [
+var SHELVES = [
   { name:'点亮我', sub:'给我能量的时刻', keys:['happy','achieve','brave'] },
   { name:'看见我', sub:'向内看的时刻',   keys:['hard','observe','feedback'] }
 ];
@@ -966,7 +1643,7 @@ function renderTypes(){
   const cab = $('types'); cab.innerHTML = '';
   const placed = new Set(SHELVES.flatMap(x=>x.keys));
   const rows = [...SHELVES];
-  const rest = Object.keys(TYPES).filter(k=>!placed.has(k));
+  const rest = Object.keys(TYPES).filter(k=>!placed.has(k) && !(window.DK_ARCHIVED && window.DK_ARCHIVED.has(k)));
   if(rest.length) rows.push({ name:'其他', sub:'', keys:rest });
   rows.forEach(row=>{
     for(let i=0; i<row.keys.length; i+=5){
@@ -984,6 +1661,7 @@ function renderTypes(){
     }
   });
   $('shelfNote').textContent = '';
+  if(window.dkAfterShelf) window.dkAfterShelf(cab);
 }
 function addJar(host, k, v, cntHost){
   {
@@ -995,11 +1673,13 @@ function addJar(host, k, v, cntHost){
     b.setAttribute('aria-label', `写${v.name}`);
     const art = document.createElement('div'); art.className = 'art'; art.innerHTML = jarSvg(k, n, true);
     b.append(art);
-    b.onclick = ()=>{ type=k; store.set('type',k); applyType(); b.classList.add('wob');
-      setTimeout(()=>{ b.classList.remove('wob'); b.classList.add('pick'); }, 520); setTimeout(()=>go(1), 900); };
-    const a = document.createElement('a'); a.className = 'cnt'; if(v.link){ a.href = v.link; a.target = '_blank'; a.rel = 'noopener'; }
+    b.onclick = ()=>{ burst(b.querySelector('.art'), v.accent, { n:12, spread:62, y:.3 }); type=k; store.set('type',k); applyType();
+      const jb = b.isConnected ? b : (document.querySelector(`.jar[aria-label="写${v.name}"]`) || b);
+      jb.classList.add('wob');
+      setTimeout(()=>{ jb.classList.remove('wob'); jb.classList.add('pick'); }, 520); setTimeout(()=>go(1), 900); };
+    const a = document.createElement('a'); a.className = 'cnt'; a.href = v.link; a.target = '_blank'; a.rel = 'noopener';
     a.textContent = n ? `已存 ${n} 篇` : '还空着';
-    if(v.link) a.title = `在 Notion 里打开${v.name}`;
+    a.title = `在 Notion 里打开${v.name}`;
     wrap.append(b);
     host.appendChild(wrap);
     const cw = document.createElement('div'); cw.className = 'cntw'; cw.style.setProperty('--c', v.accent);
@@ -1025,7 +1705,7 @@ function fitTitles(){
 }
 addEventListener('resize', ()=>fitTitles());
 function applyType(){
-  const T = TYPES[type];
+  const T = (window.__prac && window.__prac.jar === type && window.__prac.over) ? Object.assign({}, TYPES[type], window.__prac.over) : TYPES[type];
   renderTypes();
   if(!window.__evH){ const e0 = $('evTitle'); window.__evT = e0; window.__evH = e0.parentElement; window.__evH.__orig = [...window.__evH.childNodes]; }
   window.__evT.textContent = T.moment; $('doneName').textContent = T.name;
@@ -1316,8 +1996,8 @@ let mcp = null, dl = null;
 (async()=>{
   try{ dl = await window.claude?.use?.('downloads'); }catch(e){}
   try{ mcp = await window.claude?.use?.('mcp'); }catch(e){}
-  $('notionState').textContent = mcp ? 'Notion 已连接：保存时会同步一份' : 'Notion 暂未连接：图片仍可保存到本地';
-  if(mcp) loadNotionCounts();
+  $('notionState').textContent = window.dkStateText();
+  if(mcp){ loadNotionCounts(); setTimeout(()=>loadMyQuotes(), 2500); }
 })();
 
 const notionDates = {};
@@ -1331,18 +2011,27 @@ async function loadNotionCounts(){
   pastRows = [];
   await Promise.all(Object.entries(TYPES).map(async ([k,T])=>{
     const dates = []; let cursor = null, total = 0, guard = 0;
+    // 长笔记很多时一次读 100 篇会太大而失败，所以每次少读一点，分几次读完
+    const one = async (data)=>{
+      let err;
+      for(let t=0;t<3;t++){
+        try{ return rowsOf(await mcp.callTool('Notion', 'notion-query-data-sources', { data })); }
+        catch(e){ err = e; await new Promise(r=>setTimeout(r, 600*(t+1))); }
+      }
+      throw err;
+    };
     try{
       do{
-        const data = { mode:'view', view_url:T.view, page_size:100, filter_properties:T.fields };
+        const data = { mode:'view', view_url:T.view, page_size:15, filter_properties:T.fields };
         if(cursor) data.start_cursor = cursor;
-        const o = rowsOf(await mcp.callTool('Notion', 'notion-query-data-sources', { data }));
+        const o = await one(data);
         const rows = o.results || [];
         total += rows.length;
         rows.forEach(r=>{ const d = r[T.dateKey]; if(d) dates.push(String(d).slice(0,10)); pastRows.push({ k, r }); });
         cursor = o.has_more ? o.next_cursor : null;
-      } while(cursor && ++guard < 20);
-      notionCount[k] = total; notionDates[k] = dates;
+      } while(cursor && ++guard < 80);
     }catch(e){ console.log('count failed', k, e); }
+    if(total || !notionCount[k]){ notionCount[k] = total; notionDates[k] = dates; }
   }));
   renderTypes(); applyType(); renderStats(); updateManualMeta();
   if($('past').classList.contains('on')) renderPast();
@@ -1456,8 +2145,85 @@ async function saveToNotion(n, title){
   });
   const flat = JSON.stringify(res || {});
   if(/"isError"\s*:\s*true/.test(flat)) throw new Error('create failed');
-  const m = flat.match(/https:\/\/(?:app\.notion\.com|www\.notion\.so)\/[^"\s\\)]+/);
+  const m = flat.match(/(?:https:\/\/(?:app\.notion\.com|www\.notion\.so)\/|local:\/\/)[^"\s\\)]+/);
   return { withImg: !!(up.src || ph.src) && phList.every(x=>!!x.src), url: m ? m[0] : null };
+}
+
+// ---------- 小特效 ----------
+const reduceFx = ()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(el, color, opt){
+  if(!el || reduceFx()) return;
+  opt = Object.assign({ n:14, spread:70, up:0, kinds:['star','dot'], dur:900, colors:null }, opt||{});
+  const r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height*(opt.y ?? .45);
+  for(let i=0;i<opt.n;i++){
+    const d = document.createElement('i'); d.className = 'fx ' + opt.kinds[i % opt.kinds.length];
+    d.style.setProperty('--fc', opt.colors ? opt.colors[i % opt.colors.length] : color);
+    document.body.appendChild(d);
+    const a = Math.random()*Math.PI*2, dist = opt.spread*(.5+Math.random()*.7);
+    const dx = Math.cos(a)*dist, dy = Math.sin(a)*dist - opt.up*(.6+Math.random()*.6), rot = (Math.random()-.5)*540, sc = .6+Math.random()*.8;
+    d.animate([
+      { transform:`translate(${cx}px,${cy}px) scale(0) rotate(0deg)`, opacity:1 },
+      { transform:`translate(${cx+dx*.75}px,${cy+dy*.75}px) scale(${sc}) rotate(${rot*.6}deg)`, opacity:1, offset:.55 },
+      { transform:`translate(${cx+dx}px,${cy+dy+(opt.fall||0)}px) scale(${sc*.8}) rotate(${rot}deg)`, opacity:0 }
+    ], { duration: opt.dur*(.8+Math.random()*.5), easing:'cubic-bezier(.2,.7,.3,1)' }).onfinish = ()=>d.remove();
+  }
+}
+const CHEERS = ['又看见自己一次 ✦','今天也很认真 ✦','这一刻被你收好了','你在好好照顾自己','又多了一束光 ✦','给你盖个小红花'];
+
+// ---------- 金句 ----------
+const QUOTES = {"happy": ["幸福常常很小，小到要停下来才看得见。", "今天被你记住的这一刻，以后会变成一盏灯。", "你不是在记日记，是在给自己攒光。", "能为一件小事开心，是一种很厉害的本领。", "慢一点走，好事会追上你。", "把好的事写下来，它就不会悄悄溜走。", "开心不用理由，记下来也不用。", "原来今天，也有值得笑一下的地方。"], "achieve": ["做到了，就值得被写下来，哪怕很小。", "你比自己以为的，做成了更多事。", "今天的你，帮昨天的你完成了一个心愿。", "一小步也是一步，它不会白走。", "先为自己鼓个掌，再想下一步。", "进步很安静，所以要你亲口告诉自己。", "你一直在往前走，只是很少回头看。", "把做到的事收好，难的时候拿出来看看。"], "brave": ["害怕还去做，这就是勇敢本来的样子。", "手心出汗也没关系，你还是迈出去了。", "勇敢不是不怕，是怕了也愿意试一次。", "今天的你，把心里的门推开了一点点。", "你为自己站出来了，这很了不起。", "第一次总是最难的，而你已经过了这一关。", "有点抖的声音，也是你自己的声音。", "每一次小小的勇敢，都在把世界变大。"], "hard": ["难受的时候，先允许自己难受一会儿。", "你愿意把它写下来，已经是在照顾自己了。", "情绪像天气，会来，也会走。", "今天不太好，不代表你不好。", "对自己说话，可以像对好朋友那样轻一点。", "累了就停一停，不用一直坚强。", "把心里的重量放进瓶子，你可以轻一点地走。", "这一页很难，但它只是一页。"], "observe": ["看见，本身就是改变的开始。", "你不需要马上解决，先好好看一看。", "今天的你，又多认识了自己一点。", "慢下来，才能听见心里真正的声音。", "发现自己的样子，不用急着评判。", "每一次看见，都是和自己靠近一步。", "你对自己的好奇，是最温柔的陪伴。", "原来我是这样的，真有意思。"], "feedback": ["别人眼里的你，也是真实的你。", "有人看见了你的好，这不是偶然。", "把别人的善意收下，不用急着推开。", "你给过别人的温暖，正在慢慢回来。", "被夸的时候，可以只说一句：谢谢。", "这些话收好，怀疑自己时拿出来读。", "你值得被这样看见。", "原来我在别人那里，是这样发光的。"], "any": ["多看见自己拥有的，就会幸福很多。", "每一个人都值得被看见，包括你自己。", "今天也辛苦了，谢谢你没有放弃自己。", "你不用变得更好，才配被好好对待。", "慢慢来，你一直在路上。", "照顾好自己，是一件很重要的事。", "今天写下的，是明天的礼物。", "你已经做得很好了。", "不评判，只是看见。", "把日子过成自己喜欢的样子，从一件小事开始。"]};
+// 金句来自你 Notion 里的「金句」库（方法论系统 / 金句）；读不到时用内置的
+const MYQ_SRC = '';
+let myQuotes = (store.get('myQuotes2', null) || {}).list || [];
+async function loadMyQuotes(){
+  if(window.DK_CONFIG || !mcp) return;
+  const c = store.get('myQuotes2', null);
+  if(c && c.list && c.list.length && Date.now() - c.at < 3600*1000) return;
+  const list = []; let cursor = null;
+  try{
+    for(let i=0;i<8;i++){
+      const data = { mode:'view', view_url:MYQ_SRC, page_size:50, filter_properties:['金句'] };
+      if(cursor) data.start_cursor = cursor;
+      const o = rowsOf(await mcp.callTool('Notion', 'notion-query-data-sources', { data }));
+      (o.results || []).forEach(r=>{ const t = String(plain(r['金句']) || '').trim(); if(t) list.push(t); });
+      if(!o.has_more || !o.next_cursor) break; cursor = o.next_cursor;
+    }
+  }catch(e){}
+  if(list.length){ myQuotes = list; store.set('myQuotes2', { at: Date.now(), list }); }
+}
+function quotePool(k){ return myQuotes.length ? myQuotes : (QUOTES[k] || []).concat(QUOTES.any); }
+function pickQuote(k){ const pool = quotePool(k); return pool[Math.floor(Math.random()*pool.length)]; }
+function todayKey(){ const d = new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+function renderQDay(anim){
+  const b = $('qDay'); if(!b) return;
+  const q = store.get('quoteDay', null), got = !!(q && q.t);
+  b.classList.toggle('got', got);
+  b.querySelector('.q1').textContent = got ? '再抽' : '抽';
+  b.setAttribute('aria-label', '抽一句金句');
+  if(anim){ b.classList.remove('stamp'); void b.offsetWidth; b.classList.add('stamp'); }
+}
+function showQPop(){
+  const q = store.get('quoteDay', null), pop = $('qPop'); if(!q) return;
+  pop.textContent = q.t; pop.classList.add('on');
+  clearTimeout(showQPop.t); showQPop.t = setTimeout(()=>pop.classList.remove('on'), 8000);
+}
+// 每点一次就抽一句新的（来自你 Notion 的金句库）
+$('qDay').onclick = async e=>{
+  e.stopPropagation();
+  if(!myQuotes.length && mcp && !window.DK_CONFIG){ store.set('myQuotes2', null); await loadMyQuotes(); }
+  const all = myQuotes.length ? myQuotes : Object.values(QUOTES).flat();
+  const last = (store.get('quoteDay', null) || {}).t;
+  let t = all[Math.floor(Math.random()*all.length)];
+  for(let i=0;i<5 && all.length>1 && t===last;i++) t = all[Math.floor(Math.random()*all.length)];
+  store.set('quoteDay', { d: todayKey(), t, src: myQuotes.length ? 'notion' : 'own' });
+  renderQDay(true); setTimeout(showQPop, 250);
+};
+document.addEventListener('click', e=>{ if(!e.target.closest('#qPop')) $('qPop').classList.remove('on'); });
+store.set('quoteDay', null); renderQDay();
+function showQuote(k){
+  const box = $('rQuote'); box.classList.remove('on');
+  box.querySelector('p').textContent = pickQuote(k);
+  clearTimeout(showQuote.t); showQuote.t = setTimeout(()=>box.classList.add('on'), 1500);
 }
 
 function showRitual(k, n, num){
@@ -1468,6 +2234,9 @@ function showRitual(k, n, num){
   $('rTitle').textContent = `${T.name}又装进去一篇`;
   $('rTitleRow').hidden = true; $('rTitleRow').innerHTML = '';
   $('rSub').textContent = `瓶子里现在有 ${n} 篇了`;
+  showQuote(k);
+  const ch = $('rCheer'); ch.textContent = CHEERS[Math.floor(Math.random()*CHEERS.length)]; ch.classList.remove('on');
+  setTimeout(()=>{ ch.classList.add('on'); burst($('rArt'), T.accent, { n:34, spread:150, up:60, fall:80, kinds:['bit','star','dot'], dur:1500, colors:[T.accent,'#f2c46d','#e9a7a0','#8fc0b0'], y:.35 }); }, 1250);
   $('rState').textContent = '';
   const f = $('rFall'); f.innerHTML = itemSvg(k, Math.max(idx,0));
   const sc = 2, p = pos(Math.max(idx,0), n, k);
@@ -1555,7 +2324,7 @@ async function syncNotion(n){
     box.className = 'sync wait'; box.textContent = '正在给这篇提炼一个标题…';
     pendingTitle = await suggestTitle(k, $('ev').value.trim(), $('fe').value.trim());
   }
-  box.className = 'sync wait'; box.textContent = '正在存进 Notion…';
+  box.className = 'sync wait'; box.textContent = '正在放进瓶子…';
   try{
     const r = await saveToNotion(n, pendingTitle);
     if(r.url) renderTitleRow(k, pendingTitle, r.url);
@@ -1565,15 +2334,15 @@ async function syncNotion(n){
     clearDraft();
     savedEntry = { url: r.url }; markSaved();
     box.className = 'sync ok'; box.textContent = '';
-    const t = document.createElement('span'); t.textContent = r.withImg ? '已存进 Notion' : '已存进 Notion（卡片图片没传上，文字都在）';
+    const t = document.createElement('span'); t.textContent = r.withImg ? '已放进瓶子' : '已放进瓶子（卡片图片没传上，文字都在）';
     box.append(t);
     const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener';
     a.href = r.url || TYPES[type].link; a.textContent = r.url ? '打开这一篇' : '打开数据库看看';
-    if(a.href && a.getAttribute('href')) box.append(a);
+    box.append(a);
   }catch(e){
     console.log(e);
     box.className = 'sync bad'; box.textContent = '';
-    const t = document.createElement('span'); t.textContent = '这篇没有存进 Notion，内容我先帮你留着。';
+    const t = document.createElement('span'); t.textContent = '这篇还没放进瓶子，内容我先帮你留着。';
     const b = document.createElement('button'); b.textContent = '重新同步';
     b.onclick = ()=>syncNotion(n);
     box.append(t, b);
@@ -1593,14 +2362,14 @@ $('rClash').onclick = ()=>{ closeRitual(); if(step !== 3 && step !== 4) go(ritua
 function markSaved(){
   const b = $('n3notion');
   const b2 = $('e1notion');
-  if(savedEntry){ [b,b2].forEach(x=>{ x.textContent = '已存进 Notion'; x.classList.add('done'); }); $('saveBtn').textContent = '保存卡片图片'; }
-  else { [b,b2].forEach(x=>{ x.textContent = '保存进 Notion'; x.classList.remove('done'); }); $('saveBtn').textContent = '保存'; }
+  if(savedEntry){ [b,b2].forEach(x=>{ x.textContent = '已放进瓶子'; x.classList.add('done'); }); $('saveBtn').textContent = '保存卡片图片'; }
+  else { [b,b2].forEach(x=>{ x.textContent = '放进瓶子'; x.classList.remove('done'); }); $('saveBtn').textContent = '保存'; }
 }
 async function doSave(download, btn){
   if(TYPES[type].feedback){ if(!$('fe').value.trim()){ toast('写一两句就好'); return; } }
   else if(!$('ev').value.trim() || !$('fe').value.trim()){ toast('先把两个问题都写一写吧'); return; }
   if(savedEntry){
-    if(!download){ toast('这一篇已经存进 Notion 啦'); return; }
+    if(!download){ toast('这一篇已经放进瓶子啦'); return; }
     await draw();
     const k0 = type, n0 = Number($('num').value) || shown(k0);
     const blob0 = await new Promise(r=>$('cv').toBlob(r, 'image/png'));
@@ -1609,6 +2378,7 @@ async function doSave(download, btn){
     return;
   }
   ritualFrom = step;
+  if(window.dkBeforeSave && !window.dkBeforeSave()) return;
   if(!download && !mcp){ toast('Notion 还没连上，先生成卡片保存到本地吧'); return; }
   btn.disabled = true;
   await draw();
@@ -1621,7 +2391,7 @@ async function doSave(download, btn){
   if(n > countOf(k)) store.set('count:'+k, n);
   if(k in notionCount){
     const T0 = TYPES[k], ev0 = $('ev').value.trim(), fe0 = $('fe').value.trim(), r0 = { [T0.dateKey]: $('date').value || todayStr(), [T0.titleKey]: (ev0||fe0).slice(0,24) };
-    if(k==='observe'){ r0['观察'] = ev0; r0['新认识'] = fe0; } else if(k==='feedback'){ r0['来源'] = ev0; r0['我看见了'] = fe0; } else if(k==='hard'){ r0['事实'] = ev0; r0['我在想什么'] = fe0; emoExtras().forEach(e=>{ r0[e.lab] = e.text; }); } else if(k==='happy'){ r0['幸福瞬间'] = ev0; r0['我的感受'] = fe0; } else if(k==='achieve'){ r0['详细/心情'] = `${ev0}\n${fe0}`; } else { r0['实际迈出的那一步'] = ev0; r0['当时的心情'] = fe0; }
+    if(k==='observe'){ r0['观察'] = ev0; r0['新认识'] = fe0; } else if(k==='feedback'){ r0['来源'] = ev0; r0['我看见了'] = fe0; } else if(k==='hard'){ r0['事实'] = ev0; r0['我在想什么'] = fe0; emoExtras().forEach(e=>{ r0[e.lab] = e.text; }); } else if(k==='happy'){ r0['幸福瞬间'] = ev0; r0['我的感受'] = fe0; } else if(k==='achieve'){ r0['详细/心情'] = `${ev0}\n${fe0}`; } else if(T0.custom){ r0[T0.evProp] = ev0; r0[T0.feelProp] = fe0; } else { r0['实际迈出的那一步'] = ev0; r0['当时的心情'] = fe0; }
     r0.__mine = true; pastRows.push({ k, r: r0 });
     notionCount[k] += 1; (notionDates[k] ||= []).push($('date').value || todayStr()); renderStats(); }
   const after = Math.max(shown(k), before + 1);
@@ -1631,6 +2401,7 @@ async function doSave(download, btn){
   $('rState').textContent = !download ? '' : saved ? '卡片图片已保存到本地' : '可以回到上一页长按卡片保存图片';
   if(mcp) await syncNotion(n);
   else { $('rSync').className = 'sync warn'; $('rSync').textContent = 'Notion 没有连接，这篇只存在了本地图片里。'; }
+  if(window.__prac) pracFinished();
   btn.disabled = false;
 }
 $('saveBtn').onclick = ()=>doSave(true, $('saveBtn'));
@@ -1657,10 +2428,13 @@ function go(i){
   [...$('dots').children].forEach((d,k)=>{ d.classList.toggle('on', k===pos); d.hidden = k >= ord.length; });
   $('back').classList.toggle('on', i>0);
   $('pastBtn').hidden = i!==0; $('brand').hidden = i===0;
+  document.body.classList.toggle('writing', i!==0);
   window.scrollTo(0,0);
   const zenOn = ()=>$('zen').classList.contains('on');
-  if(i===2) setTimeout(()=>{ if(!zenOn()) $('ev').focus(); }, 300);
-  if(i===3) setTimeout(()=>{ if(!zenOn()) $('fe').focus(); }, 300);
+  const touch = matchMedia('(pointer:coarse)').matches;
+  if(i===2 && !touch) setTimeout(()=>{ if(!zenOn()) $('ev').focus(); }, 300);
+  if(i===3 && !touch) setTimeout(()=>{ if(!zenOn()) $('fe').focus(); }, 300);
+  document.body.classList.toggle('free', i===0 || i===1 || i>=4);
   if(i===4) draw();
   if(i===5) ensureEmotions();
   requestAnimationFrame(fitTitles);
@@ -1799,7 +2573,7 @@ function renderPast(){
   const list = $('pList'); list.innerHTML = '';
   if(!Object.keys(notionCount).length){
     const p = document.createElement('p'); p.className = 'pempty';
-    p.textContent = mcp ? '正在从 Notion 读取…' : 'Notion 还没连上，暂时看不到过往的日记。';
+    p.textContent = mcp ? '正在读取…' : 'Notion 还没连上，暂时看不到过往的日记。';
     list.appendChild(p); return;
   }
   const rows = pastRows.filter(x=>pastFilter==='all' || x.k===pastFilter)
@@ -1855,7 +2629,9 @@ function openNote(row, i, drawn){
   });
   c.append(big);
   const url = String(r.url || '');
-  { const h = url.startsWith('https://') ? url : T.link; $('nLink').hidden = !h; if(h) $('nLink').href = h; else $('nLink').removeAttribute('href'); }
+  $('nLink').href = url.startsWith('https://') ? url : T.link;
+  resetTalk(row);
+  $('nConf').hidden = true; $('nDel').hidden = !(mcp && r.url) || !!r.__mine && !r.url;
   box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
 }
 function drawOne(){
@@ -1870,6 +2646,128 @@ $('nClose').onclick = ()=>$('nOpen').classList.remove('on');
 $('nOpen').addEventListener('click', e=>{ if(e.target.id==='nOpen') $('nOpen').classList.remove('on'); });
 $('pastBtn').onclick = openPast;
 $('pBack').onclick = ()=>$('past').classList.remove('on');
+
+// ---------- 与之前的自己对话 ----------
+let talkRow = null;
+function strsIn(x, out){ out = out || []; if(typeof x === 'string') out.push(x); else if(x && typeof x === 'object') Object.values(x).forEach(v=>strsIn(v, out)); return out; }
+function talksIn(res){
+  // 同一份正文可能在结果里出现两次（文字版和结构版），只取一份
+  const all = strsIn(res), one = all.find(x=>/💬|🌱/.test(x)) || '';
+  const raw = one.replace(/\\r/g,'').replace(/\\n/g,'\n').replace(/\\"/g,'"').replace(/<br\s*\/?>/gi,'\n');
+  const lines = raw.split('\n').map(l=>l.replace(/<[^>]*>?.*$/,'').trim()), out = [];
+  lines.forEach(l=>{
+    let m = l.match(/💬\s*([^·]{1,20}?)\s*·\s*现在的我[：:]\s*(.+)/); if(m){ out.push({ who:'now', d:m[1].trim(), t:m[2].trim() }); return; }
+    m = l.match(/🌱\s*那天的我[：:]\s*(.+)/); if(m) out.push({ who:'then', t:m[1].trim() });
+  });
+  return out;
+}
+function talkBubble(who, t, d, wait){
+  const b = document.createElement('div'); b.className = 'ntm ' + who + (wait ? ' wait' : '');
+  const sm = document.createElement('small'); sm.textContent = who === 'now' ? `现在的我${d ? ' · ' + d : ''}` : '那天的我';
+  const p = document.createElement('span'); p.textContent = t;
+  b.append(sm, p); $('nTalkList').appendChild(b); return b;
+}
+function dayLabel(d){ return d ? `${Number(d.slice(5,7))}月${Number(d.slice(8,10))}日` : '那天'; }
+function resetTalk(row){
+  talkRow = row;
+  $('nTalkList').innerHTML = ''; $('nTalkIn').value = ''; $('nTalkErr').textContent = '';
+  const ok = !!(mcp && row.r.url);
+  $('nTalk').hidden = !ok; if(!ok) return;
+  $('nTalkQ').textContent = `现在的你，想对${dayLabel(row.d)}的自己说点什么？`;
+  (async()=>{
+    try{
+      const res = await mcp.callTool('Notion', 'notion-fetch', { id: row.r.url, talk: true, type: row.k });
+      if(talkRow !== row) return;
+      talksIn(res).forEach(x=>talkBubble(x.who, x.t, x.d));
+    }catch(e){}
+  })();
+}
+$('nTalkIn').oninput = ()=>{ $('nTalkErr').textContent = ''; };
+function nowLabel(){ const d = new Date(); return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`; }
+async function saveTalk(row, mine, reply){
+  const one = s => String(s).replace(/\s*\n+\s*/g, ' ').trim();
+  let md = `💬 ${nowLabel()} · 现在的我：${one(mine)}`;
+  if(reply) md += `\n\n🌱 那天的我：${one(reply)}`;
+  await mcp.callTool('Notion', 'notion-update-page', { page_id: row.r.url, command: 'insert_content', content: md, type: row.k });
+}
+function pastSelfPrompt(row, mine, history){
+  const T = TYPES[row.k];
+  return `你现在扮演「${dayLabel(row.d)}写下这篇日记的我」。这是那天我写进「${T.name}」的内容：
+标题：${plain(row.r[T.titleKey])}
+${parts(row.k, row.r).map(([l,v])=>l+'：'+v).join('\n')}
+${history ? '之前我们聊过：\n' + history + '\n' : ''}现在的我（也就是未来的你）刚对你说：「${mine}」
+
+请用那天的我的口气，回现在的我一段话：
+- 用「我」称呼自己，用「你」称呼现在的我
+- 只能根据日记里写过的内容说那天的心情和处境，不要编造日记里没有的具体事情
+- 温柔、真诚、不评判，可以好奇地问现在的我一个问题
+- 2 到 4 句话，口语，像发消息，不用表情符号
+只返回 JSON：{"reply":"..."}`;
+}
+async function doTalk(ask){
+  const row = talkRow, mine = $('nTalkIn').value.trim();
+  if(!row) return;
+  if(!mine){ $('nTalkErr').textContent = '先写一句再发吧'; return; }
+  const btns = [$('nTalkSend')]; btns.forEach(b=>b.disabled = true);
+  const myB = talkBubble('now', mine, nowLabel().replace(/^\d+年/, ''));
+  $('nTalkIn').value = '';
+  let reply = '';
+  try{
+    if(ask && sampler){
+      const wait = talkBubble('then', '正在想怎么回你……', '', true);
+      const history = [...$('nTalkList').querySelectorAll('.ntm:not(.wait)')].slice(0, -1).map(b=>(b.classList.contains('now') ? '现在的我：' : '那天的我：') + b.querySelector('span').textContent).slice(-6).join('\n');
+      try{
+        const out = await Promise.race([ sampler.json(pastSelfPrompt(row, mine, history), { modelTier:'default' }), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), 25000)) ]);
+        reply = String((out && (out.reply || out.data?.reply)) || '').trim();
+      }catch(e){}
+      wait.remove();
+      if(reply) talkBubble('then', reply);
+      else toast('那天的我暂时没回上话，先帮你把这句存下来');
+    }
+    await saveTalk(row, mine, reply);
+    toast(reply ? '这段对话存进这篇日记了' : '存进这篇日记了');
+  }catch(e){
+    if(!e.gate){ $('nTalkErr').textContent = '没存上，再试一次'; $('nTalkIn').value = mine; myB.remove(); }
+  }finally{ btns.forEach(b=>b.disabled = false); }
+}
+$('nTalkSend').onclick = ()=>doTalk(!!sampler);
+$('nTalkIn').addEventListener('keydown', e=>{ if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); doTalk(!!sampler); } });
+
+// 手机键盘弹出时，收起提示文字，让写字框和按钮都在一屏里
+if(window.visualViewport){
+  const kbFit = ()=>{
+    const kb = window.visualViewport.height < window.innerHeight * .78;
+    document.body.classList.toggle('kb', kb && document.body.classList.contains('writing'));
+    if(kb && matchMedia('(max-width:560px)').matches && document.body.classList.contains('writing') && !document.body.classList.contains('free')){
+      document.querySelector('.app').style.height = window.visualViewport.height + 'px'; window.scrollTo(0,0);
+    } else document.querySelector('.app').style.height = '';
+  };
+  window.visualViewport.addEventListener('resize', kbFit);
+}
+// ---------- 删除一篇 ----------
+$('nDel').onclick = ()=>{
+  $('nConfTip').textContent = (window.dkDelTip && window.dkDelTip()) || '确定删除这篇吗？它会移到 Notion 的垃圾箱，30 天内还能在 Notion 里找回来。';
+  $('nConf').hidden = false;
+};
+$('nConfNo').onclick = ()=>{ $('nConf').hidden = true; };
+$('nConfYes').onclick = async ()=>{
+  const row = curRow; if(!row || !mcp) return;
+  const url = String(row.r.url || ''), btn = $('nConfYes');
+  const id = (url.replace(/-/g,'').match(/([0-9a-f]{32})(?:[?#].*)?$/i) || [])[1] || url;
+  btn.disabled = true; btn.textContent = '正在删除…';
+  try{
+    await mcp.callTool('Notion', 'notion-delete-pages', { page_ids: [id], user_confirmed: true, url, type: row.k });
+    const i = pastRows.indexOf(row) >= 0 ? pastRows.indexOf(row) : pastRows.findIndex(x=>x.r.url === url);
+    if(i >= 0) pastRows.splice(i, 1);
+    if(notionCount[row.k]) notionCount[row.k]--;
+    delete imgMem['photo:' + url];
+    $('nOpen').classList.remove('on');
+    renderPast(); try{ renderTypes(); }catch(e){}
+    toast('删掉了');
+  }catch(e){
+    if(!e.gate) toast('没删成，再试一次');
+  }finally{ btn.disabled = false; btn.textContent = '删除这篇'; }
+};
 
 
 // ---------- 和过往碰撞 ----------
@@ -1952,7 +2850,7 @@ function showClash(hit, reason){
   $('cPair').append(note);
   $('cReason').textContent = reason;
   const url = String(hit.r.url || '');
-  { const h = url.startsWith('https://') ? url : T.link; $('cOpen').hidden = !h; if(h) $('cOpen').href = h; else $('cOpen').removeAttribute('href'); }
+  $('cOpen').href = url.startsWith('https://') ? url : T.link; $('cOpen').hidden = false;
   if(clashState){ clashState.hit = hit; clashState.reason = reason; } $('cExport').hidden = false;
   $('cBox').classList.remove('loading');
 }
@@ -1969,7 +2867,7 @@ async function drawClash(){
   ];
   const u = imgMem['photo:' + (hit.r.url || '')];
   if(u) notes[1].photo = await new Promise(res=>{ const im = new Image(); im.onload = ()=>res(im); im.onerror = ()=>res(null); im.src = u; });
-  await ensureFonts('和过往碰撞此刻日记卡今天' + notes.map(n=>n.title+n.text).join('') + st.reason);
+  await ensureFonts('和过往碰撞此刻日记今天' + notes.map(n=>n.title+n.text).join('') + st.reason);
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
   const inner = NW - 64;
   notes.forEach(n=>{
@@ -2014,7 +2912,7 @@ async function drawClash(){
   ctx.globalAlpha = .5; ctx.fillStyle = g; ctx.fillRect(W2*.2, y, W2*.6, 3); ctx.globalAlpha = 1;
   y += 80; ctx.textAlign = 'center'; ctx.fillStyle = '#3a302b'; ctx.font = `400 38px ${FONT}`;
   rL.forEach(t=>{ ctx.fillText(t, W2/2, y); y += 66; });
-  ctx.fillStyle = '#c3a090'; ctx.font = `400 26px ${FONT}`; ctx.fillText('此刻日记卡', W2/2, H - 50);
+  ctx.fillStyle = '#c3a090'; ctx.font = `400 26px ${FONT}`; ctx.fillText('此刻日记', W2/2, H - 50);
   return cv;
 }
 $('cExport').onclick = async ()=>{
@@ -2033,13 +2931,14 @@ $('cClose').onclick = ()=>$('clash').classList.remove('on');
 
 // ---------- 回顾时导出图片 ----------
 // 把打开的这张便签原样画成图片
-async function drawNote(row, ph){
+async function drawNote(row, ph, talks){
   const { k, r, d } = row, T = TYPES[k];
+  talks = talks || [];
   const W2 = 1080, P = 90, bodyW = W2 - P*2;
   const title = plain(r[T.titleKey]) || '（没有标题）';
   const ps = parts(k, r);
   const meta = `${T.name} · ` + (d ? `${d.slice(0,4)}年${Number(d.slice(5,7))}月${Number(d.slice(8,10))}日` : '');
-  await ensureFonts(title + meta + ps.map(x=>x.join('')).join(''));
+  await ensureFonts(title + meta + ps.map(x=>x.join('')).join('') + talks.map(x=>x.t + x.lab).join('') + '现在的我那天的我与之前的自己对话');
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
   ctx.font = `700 58px ${FONT}`; const tL = wrap(ctx, title, bodyW);
   ctx.font = `400 40px ${FONT}`; const blocks = ps.map(([lab, v])=>({ lab, lines: wrap(ctx, v, bodyW) }));
@@ -2052,6 +2951,20 @@ async function drawNote(row, ph){
   const textBottom = y - 72 + 10;
   if(ph){ L.photo = textBottom + P; y = L.photo + phH + P; }
   else y = textBottom + P;
+  // 与之前的自己对话：电影票分割线 + 聊天气泡
+  const TB = { maxW: Math.round(bodyW*0.8), pad: 28, lab: 26, fs: 36, lh: 54 };
+  if(talks.length){
+    L.ticket = y - P/2 + 10; y = L.ticket + 70;
+    ctx.font = `400 ${TB.fs}px ${FONT}`;
+    L.talks = talks.map(x=>{
+      const lines = wrap(ctx, x.t, TB.maxW - TB.pad*2);
+      let w = 0; lines.forEach(l=>{ w = Math.max(w, ctx.measureText(l).width); });
+      ctx.font = `400 ${TB.lab}px ${FONT}`; w = Math.max(w, ctx.measureText(x.lab).width); ctx.font = `400 ${TB.fs}px ${FONT}`;
+      const bw = Math.min(TB.maxW, Math.ceil(w) + TB.pad*2), bh = TB.pad + TB.lab + 14 + lines.length*TB.lh + TB.pad - 14;
+      const o = { ...x, lines, bw, bh, y }; y += bh + 22; return o;
+    });
+    y += P - 22;
+  }
   const H = y, M = 40;
   cv.width = W2 + M*2; cv.height = H + M*2;
   ctx.fillStyle = '#f6efe7'; ctx.fillRect(0,0,cv.width,cv.height);
@@ -2078,6 +2991,22 @@ async function drawNote(row, ph){
     if(ir < br){ sh = sw/br; sy = (ph.naturalHeight-sh)/2; } else { sw = sh*br; sx = (ph.naturalWidth-sw)/2; }
     ctx.drawImage(ph, sx, sy, sw, sh, P, L.photo, pw, phH); ctx.restore();
   }
+  if(L.talks){
+    // 撕票线：两边半圆缺口 + 中间虚线
+    ctx.fillStyle = '#f6efe7';
+    ctx.beginPath(); ctx.arc(0, L.ticket, 26, -Math.PI/2, Math.PI/2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W2, L.ticket, 26, Math.PI/2, Math.PI*1.5); ctx.fill();
+    ctx.save(); ctx.strokeStyle = T.accent; ctx.globalAlpha = .35; ctx.lineWidth = 3; ctx.setLineDash([14, 12]);
+    ctx.beginPath(); ctx.moveTo(56, L.ticket); ctx.lineTo(W2 - 56, L.ticket); ctx.stroke(); ctx.restore();
+    L.talks.forEach(b=>{
+      const now = b.who === 'now', bx = now ? W2 - P - b.bw : P;
+      ctx.fillStyle = now ? T.accent : T.tint; roundRect(ctx, bx, b.y, b.bw, b.bh, 26); ctx.fill();
+      ctx.fillStyle = now ? 'rgba(255,255,255,.78)' : 'rgba(58,48,43,.55)'; ctx.font = `400 ${TB.lab}px ${FONT}`;
+      ctx.fillText(b.lab, bx + TB.pad, b.y + TB.pad + TB.lab - 4);
+      ctx.fillStyle = now ? '#fff' : '#3a302b'; ctx.font = `400 ${TB.fs}px ${FONT}`;
+      b.lines.forEach((t, j)=>ctx.fillText(t, bx + TB.pad, b.y + TB.pad + TB.lab + 14 + (j+1)*TB.lh - 14));
+    });
+  }
   ctx.restore();
   return cv;
 }
@@ -2092,7 +3021,8 @@ async function makePastCard(){
     const u = await entryImage(curRow);
     if(u) ph = await new Promise(res=>{ const im = new Image(); im.onload = ()=>res(im); im.onerror = ()=>res(null); im.src = u; });
   }
-  const cv = await drawNote(curRow, ph);
+  const talks = [...$('nTalkList').querySelectorAll('.ntm:not(.wait)')].map(b=>({ who: b.classList.contains('now') ? 'now' : 'then', lab: b.querySelector('small').textContent, t: b.querySelector('span').textContent }));
+  const cv = await drawNote(curRow, ph, talks);
   pcBlob = await new Promise(res=>cv.toBlob(res, 'image/png'));
   pcName = `${T.name}-${d || todayStr()}-${(plain(r[T.titleKey])||'').slice(0,12).replace(/[\\/:*?"<>|#&'()]/g,'')}.png`;
   $('pcImg').src = cv.toDataURL('image/png'); $('pcImg').hidden = false; $('pcWait').hidden = true;
@@ -2162,7 +3092,7 @@ async function ensureEmotions(force){
   const key = emoKey();
   if(!force && emoState && emoState.key === key && emoState.emotions) { renderEmo(); return; }
   emoState = { key }; renderEmo();
-  if(!sampler){ $('emoWait').textContent = '这里暂时请不到 Claude 来帮忙命名。你也可以直接生成卡片。'; return; }
+  if(!sampler){ $('emoWait').textContent = '可以直接生成卡片。'; return; }
   try{
     const out = await sampler.json(emoPrompt($('ev').value.trim(), $('fe').value.trim(), false), { modelTier:'default' });
     emoState = { key, emotions: (out.emotions||[]).slice(0,4).map(e=>({ core:String(e.core||''), mid:String(e.mid||''), name:String(e.name||''), why:String(e.why||'') })).filter(e=>e.name),
@@ -2381,6 +3311,436 @@ $('date').value = todayStr();
 renderAspects();
 applyType();
 restoreDraft();
+
+// ---------- 底部分页：日记 / 过往 / 回顾 / 我的 ----------
+let curTab = 'home';
+// 统计和说明书挪到「回顾」里
+(function(){
+  const rv = $('rvBox');
+  const top = document.createElement('div'); top.id = 'rvTop'; rv.appendChild(top);
+  top.appendChild($('stats'));
+  const rest = document.createElement('div'); rest.id = 'rvRest'; rv.appendChild(rest);
+  // 说明书放进「我的」最上面
+  const mm = document.createElement('div'); mm.className = 'minebox'; mm.id = 'mineManual';
+  $('mineBox').before(mm); mm.appendChild($('manualBtn'));
+})();
+function setTab(t){
+  curTab = t;
+  document.querySelectorAll('#tabbar .tbi').forEach(b=>{ if(b.dataset.tab===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  document.body.classList.toggle('tab-past', t==='past');
+  $('nOpen').classList.remove('on');
+  ['manual'].forEach(id=>$(id).classList.remove('on'));
+  if(t==='past') openPast(); else $('past').classList.remove('on');
+  if(t==='review'){ renderReview(); $('review').classList.add('on'); $('review').scrollTop = 0; } else $('review').classList.remove('on');
+  if(t==='mine'){ renderMine(); $('mine').classList.add('on'); $('mine').scrollTop = 0; } else $('mine').classList.remove('on');
+  if(t==='practice'){ renderPractice(); $('practice').classList.add('on'); $('practice').scrollTop = 0; } else $('practice').classList.remove('on');
+  if(t==='home'){ if(step!==0) go(0); window.scrollTo(0,0); }
+}
+document.querySelectorAll('#tabbar .tbi').forEach(b=>b.onclick = ()=>setTab(b.dataset.tab));
+$('pBack').onclick = ()=>setTab('home');
+$('mBack').onclick = ()=>$('manual').classList.remove('on');
+
+function rowsWithDate(){
+  return pastRows.filter(x=>TYPES[x.k]).map(x=>({ ...x, d: String(x.r[TYPES[x.k].dateKey] || '').slice(0,10) })).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.d));
+}
+function rowText(x){ const T = TYPES[x.k]; return [plain(x.r[T.titleKey]), ...parts(x.k, x.r).map(p=>p[1])].join('\n'); }
+const STOP = new Set('我们 你们 他们 她们 自己 一个 一些 一下 一点 这个 那个 这些 那些 这样 那样 什么 怎么 为什么 因为 所以 但是 然后 还是 可以 觉得 感觉 时候 今天 昨天 明天 现在 已经 还有 如果 就是 不是 没有 有点 有些 真的 非常 特别 比较 其实 只是 可能 应该 需要 知道 发现 开始 之后 之前 以前 以后 这里 那里 一直 一样 起来 出来 一起 东西 事情 很多 一次 一天 时间 这种 那种 而且 或者 虽然 不过 还要 不会 不能 能够 没有 好像 这么 那么 大家 别人 的话 以及 对于 关于 通过 进行 自己的 我的 你的 他的 她的 刚刚 比如 不知道 一种 有时候 每次 一边 看到 想要 还会 这次 那次 之类'.split(' '));
+function topWords(rows, n){
+  if(typeof Intl === 'undefined' || !Intl.Segmenter) return [];
+  const seg = new Intl.Segmenter('zh', { granularity:'word' }), cnt = {};
+  rows.forEach(x=>{ for(const s of seg.segment(rowText(x))){ const w = s.segment; if(s.isWordLike && /^[\u4e00-\u9fa5]{2,6}$/.test(w) && !STOP.has(w)) cnt[w] = (cnt[w]||0) + 1; } });
+  return Object.entries(cnt).filter(([,c])=>c>=2).sort((a,b)=>b[1]-a[1]).slice(0, n);
+}
+function sec(title, sub){
+  const s = document.createElement('section'); s.className = 'rvsec';
+  const h = document.createElement('h3'); h.textContent = title;
+  if(sub){ const sm = document.createElement('small'); sm.textContent = sub; h.appendChild(sm); }
+  s.appendChild(h); return s;
+}
+function openRowFromReview(row){ setTab('past'); setTimeout(()=>openNote(row, 0), 120); }
+function renderReview(){
+  renderStats();
+  const box = $('rvRest'); box.innerHTML = '';
+  const rows = rowsWithDate();
+  if(!rows.length){
+    const p = document.createElement('p'); p.className = 'rvempty';
+    p.textContent = Object.keys(notionCount).length ? '瓶子里还空着。写下第一篇之后，这里会慢慢长出你的回顾。' : '正在读取你的日记…';
+    box.appendChild(p); return;
+  }
+  const now = new Date(), today = ymd(now), md = today.slice(5), y = Number(today.slice(0,4)), month = today.slice(0,7);
+  // 1. 那年今日
+  {
+    let pick = null, label = '';
+    const same = rows.filter(x=>x.d.slice(5)===md && x.d < today).sort((a,b)=>a.d.localeCompare(b.d));
+    if(same.length){ pick = same[Math.floor(Math.random()*same.length)]; const n = y - Number(pick.d.slice(0,4)); label = n > 0 ? `${n} 年前的今天` : '今天早些时候'; }
+    if(!pick){ const m1 = new Date(now); m1.setMonth(m1.getMonth()-1); const d1 = ymd(m1); const r1 = rows.filter(x=>x.d===d1); if(r1.length){ pick = r1[0]; label = '一个月前的今天'; } }
+    if(!pick){ const old = rows.filter(x=>x.d <= ymd(new Date(now.getTime()-14*864e5))); if(old.length){ pick = old[Math.floor(Math.random()*old.length)]; label = `${Number(pick.d.slice(5,7))} 月 ${Number(pick.d.slice(8,10))} 日的你`; } }
+    if(pick){
+      const s = sec('那年今日', '瓶子里翻出来的一张');
+      const T = TYPES[pick.k], b = document.createElement('button'); b.className = 'otd'; b.style.setProperty('--c', T.accent);
+      const k = document.createElement('span'); k.className = 'otdk'; k.textContent = `${label} · ${T.name}`;
+      const t = document.createElement('b'); t.textContent = plain(pick.r[T.titleKey]) || '（没有标题）';
+      const p = document.createElement('p'); p.textContent = (parts(pick.k, pick.r)[0] || [,''])[1];
+      b.append(k, t, p); b.onclick = ()=>openRowFromReview(pick);
+      s.appendChild(b); box.appendChild(s);
+    }
+  }
+  // 2. 这个月装进了什么
+  {
+    const mrows = rows.filter(x=>x.d.startsWith(month));
+    const s = sec(`${Number(month.slice(5))} 月，瓶子里装进了`, mrows.length ? `一共 ${mrows.length} 篇` : '');
+    if(!mrows.length){ const p = document.createElement('p'); p.className = 'rvempty'; p.textContent = '这个月还没有往瓶子里放东西。今天就放一点吧。'; s.appendChild(p); }
+    else {
+      const by = {}; mrows.forEach(x=>by[x.k] = (by[x.k]||0) + 1);
+      const max = Math.max(...Object.values(by));
+      const bars = document.createElement('div'); bars.className = 'bars';
+      Object.entries(by).sort((a,b)=>b[1]-a[1]).forEach(([k,c])=>{
+        const T = TYPES[k], r = document.createElement('div'); r.className = 'bar'; r.style.setProperty('--c', T.accent);
+        const nm = document.createElement('span'); nm.textContent = T.name;
+        const trk = document.createElement('div'); trk.className = 'trk'; const i = document.createElement('i'); i.style.width = Math.round(c/max*100) + '%'; trk.appendChild(i);
+        const n = document.createElement('em'); n.textContent = `${c} 篇`;
+        r.append(nm, trk, n); bars.appendChild(r);
+      });
+      s.appendChild(bars);
+      const top = Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+      const p = document.createElement('p'); p.className = 'rvempty'; p.style.marginTop = '10px';
+      p.textContent = `这个月装得最满的是${TYPES[top[0]].name}，放进了 ${top[1]} ${ITEM[top[0]] ? ITEM[top[0]].slice(1) : '篇'}。`;
+      s.appendChild(p);
+    }
+    box.appendChild(s);
+  }
+  // 3. 常写下的词
+  {
+    const ws = topWords(rows, 14);
+    if(ws.length >= 3){
+      const s = sec('你常写下的词', '从所有日记里数出来的');
+      const w = document.createElement('div'); w.className = 'words';
+      const max = ws[0][1], cols = Object.keys(TYPES).map(k=>TYPES[k].accent);
+      ws.sort(()=>Math.random()-.5).forEach(([word, c], i)=>{
+        const sp = document.createElement('span'); sp.textContent = word; sp.title = `写到过 ${c} 次`;
+        sp.style.fontSize = (14 + Math.round(c/max*16)) + 'px'; sp.style.setProperty('--c', cols[i % cols.length]);
+        sp.style.fontWeight = c/max > .6 ? '700' : '400';
+        w.appendChild(sp);
+      });
+      s.appendChild(w); box.appendChild(s);
+    }
+  }
+  // 4. 小小里程碑
+  {
+    const s = sec('小小里程碑');
+    const g = document.createElement('div'); g.className = 'miles';
+    const first = rows.reduce((a,b)=>a.d <= b.d ? a : b);
+    const days = Math.max(1, Math.round((new Date(today) - new Date(first.d)) / 864e5) + 1);
+    const byDay = {}; rows.forEach(x=>byDay[x.d] = (byDay[x.d]||0) + 1);
+    const busy = Object.entries(byDay).sort((a,b)=>b[1]-a[1] || b[0].localeCompare(a[0]))[0];
+    const longest = rows.reduce((a,b)=>rowText(a).length >= rowText(b).length ? a : b);
+    const kinds = new Set(rows.map(x=>x.k)).size;
+    const add = (big, small, row)=>{
+      const m = document.createElement(row ? 'button' : 'div'); m.className = 'mile';
+      const b = document.createElement('b'); b.textContent = big; const sp = document.createElement('span'); sp.textContent = small;
+      m.append(b, sp); if(row){ m.dataset.go = '1'; m.onclick = ()=>openRowFromReview(row); } g.appendChild(m);
+    };
+    add(`${days} 天`, `从 ${first.d.slice(0,4)}年${Number(first.d.slice(5,7))}月${Number(first.d.slice(8,10))}日 写下第一篇到现在`, first);
+    add(`${rows.length} 篇`, `装进了 ${kinds} 个瓶子`);
+    add(`${busy[1]} 篇`, `写得最多的一天是 ${Number(busy[0].slice(5,7))}月${Number(busy[0].slice(8,10))}日`);
+    add(`${rowText(longest).replace(/\s/g,'').length} 字`, `最长的一篇：${plain(longest.r[TYPES[longest.k].titleKey]).slice(0,14) || '点开看看'}`, longest);
+    s.appendChild(g); box.appendChild(s);
+  }
+}
+function storTiles(opt){
+  // 两块：Notion / 飞书。opt.notion = { state:'on'|'off', sub, onClick, href }
+  const g = document.createElement('div'); g.className = 'stor';
+  const tile = (logo, bg, name, sub, on, act, href, disabled)=>{
+    const t = document.createElement(href ? 'a' : 'button'); t.className = 'stile' + (on ? ' on' : '');
+    if(href){ t.href = href; t.target = '_blank'; t.rel = 'noopener'; } else t.type = 'button';
+    if(disabled){ t.setAttribute('aria-disabled','true'); } else if(act) t.onclick = act;
+    const l = document.createElement('span'); l.className = 'slogo'; l.style.background = bg; l.textContent = logo; l.setAttribute('aria-hidden','true');
+    const b = document.createElement('b'); b.textContent = name; const sm = document.createElement('small'); sm.textContent = sub;
+    t.append(l, b, sm); g.appendChild(t);
+  };
+  const n = opt.notion;
+  tile('N', '#2f2f2f', 'Notion', n.sub, n.state==='on', n.onClick, n.href);
+  tile('飞', '#3370ff', '飞书', '即将开放', false, null, null, true);
+  return g;
+}
+function jarChips(linkOf){
+  const w = document.createElement('div'); w.className = 'jchips';
+  Object.entries(TYPES).forEach(([k,T])=>{
+    const href = linkOf(k); if(!href) return;
+    const a = document.createElement('a'); a.className = 'jchip'; a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.style.setProperty('--c', T.accent);
+    const i = document.createElement('i'); const t = document.createElement('span'); t.textContent = `${T.name} ${notionCount[k] || 0}`;
+    a.append(i, t); w.appendChild(a);
+  });
+  return w;
+}
+function renderMine(){
+  const box = $('mineBox'); box.innerHTML = '';
+  if(window.dkMine){ window.dkMine(box); return; }
+  const g1 = document.createElement('div'); g1.className = 'mgroup';
+  const p1 = document.createElement('p'); p1.textContent = '我的日记存在哪'; g1.appendChild(p1);
+  g1.appendChild(storTiles({ notion: { state: mcp ? 'on' : 'off', sub: mcp ? '已连接 ✓' : '还没连上' } }));
+  if(mcp){
+    const p2 = document.createElement('p'); p2.textContent = '在 Notion 里打开'; p2.style.margin = '14px 0 0'; g1.appendChild(p2);
+    g1.appendChild(jarChips(k=>TYPES[k].link));
+  }
+  box.appendChild(g1);
+  box.appendChild(helpBlock());
+}
+function helpBlock(){
+  const g = document.createElement('div'); g.className = 'mgroup';
+  const p = document.createElement('p'); p.textContent = '怎么用'; g.appendChild(p);
+  const h = document.createElement('div'); h.className = 'mhelp';
+  h.innerHTML = '在「日记」里点一个瓶子，放一张照片，回答两个问题，就会生成一张卡片，放进瓶子里。<br>「练习」每天一个几分钟的小练习，做完写进瓶子。<br>「过往」可以按瓶子翻看，也可以随手抽一张。<br>「回顾」会告诉你最近装进了什么、常写下哪些词，还有那年今日的你。<br>多看见自己拥有的，就会幸福很多。';
+  g.appendChild(h); return g;
+}
+const PRACTICE = {"paths": [{"id": "sense", "name": "感受力", "who": "「今天没什么好写的」", "sub": "把注意力从脑子里拿出来，放回身体和眼前的小事上。", "items": [{"id": "s1", "t": "第一口饭", "do": "今天任意一顿饭，第一口放慢，嚼 30 秒再咽。留意温度、味道在嘴里怎么变化。", "more": "整顿饭的前五口都这样吃。", "jar": "observe", "min": 3}, {"id": "s2", "t": "窗外一分钟", "do": "找一扇窗，看一分钟，找出 3 样在动的东西，比如树叶、云、路上的人。", "more": "换一个时间再看一次，比较早晚有什么不一样。", "jar": "observe", "min": 2}, {"id": "s3", "t": "洗手的 20 秒", "do": "今天洗手时，只做洗手这一件事。感受水的温度、泡沫的滑、毛巾擦干时的那一下。", "more": "今天每次洗手都试一次，数数自己记得几次。", "jar": "observe", "min": 1}, {"id": "s4", "t": "身体天气预报", "do": "闭上眼，从头顶慢慢往下想到脚。哪里紧、哪里松、哪里有点酸？最后给身体报个天气：晴、多云，还是小雨。", "more": "早上和睡前各报一次，看看一天里变了没有。", "jar": "observe", "min": 3}, {"id": "s5", "t": "上楼梯的腿", "do": "今天走楼梯时，把注意力放在腿上。感受每一步大腿和小腿是怎么用力的，数一数一共走了几级。", "more": "下楼时也感受一次，上和下用力的地方一样吗？", "jar": "observe", "min": 3}, {"id": "s6", "t": "像第一次见它", "do": "拿起一样每天都用的东西，比如杯子、钥匙、手机壳，像第一次见到它一样看一分钟，找出 3 个以前没注意过的细节。", "more": "给它写一句「自我介绍」，用它的口吻。", "jar": "observe", "min": 3}, {"id": "s7", "t": "今天最舒服的一刻", "do": "睡前回想，今天身体最舒服的是哪一刻？在哪里、什么姿势、旁边有什么？", "more": "明天试着把这一刻再创造一次。", "jar": "happy", "min": 5}]}, {"id": "like", "name": "发现喜好", "who": "「都行、随便」", "sub": "在很小的选择里，听见自己的偏好。不喜欢什么，也是一种喜好。", "items": [{"id": "l1", "t": "今天不说「随便」", "do": "今天遇到三个小选择，比如吃什么、走哪条路、穿哪件，每个都在 30 秒内自己选，并说出一个理由，哪怕理由是「就是想」。", "more": "别人问你意见时，也给一个具体答案。", "jar": "observe", "min": 5}, {"id": "l2", "t": "一首歌里最喜欢的那几秒", "do": "从最近常听的歌里挑一首，找出你最喜欢的那几秒。是哪一句、哪个乐器、哪个转音？", "more": "再找一首完全不同风格的，看看两首歌里你喜欢的东西有没有共同点。", "jar": "observe", "min": 5}, {"id": "l3", "t": "今天的颜色", "do": "今天出门时留意一下，哪种颜色让你多看了一眼，拍下来。", "more": "打开相册，翻翻最近一个月拍的照片，你最常拍的是什么颜色、什么东西？", "jar": "happy", "min": 3}, {"id": "l4", "t": "和谁在一起最放松", "do": "回想这一周，和谁待在一起时你最放松？他做了什么、没做什么，让你放松？", "more": "想一想，你能不能对别人也这样做。", "jar": "observe", "min": 5}, {"id": "l5", "t": "我不喜欢的三件小事", "do": "写下今天让你不舒服的三件小事，比如太吵的店、某种口感、一句话的语气。不用解释，也不用改，知道就好。", "more": "每件旁边写一句：如果换成什么样，我会舒服一点？", "jar": "observe", "min": 5}, {"id": "l6", "t": "只属于自己的十分钟", "do": "如果明天多出一小时，只给你自己，你想怎么过？今天先挑其中一件，做十分钟。", "more": "做完给这十分钟打个分，满分 10 分。", "jar": "happy", "min": 10}, {"id": "l7", "t": "这一周的我喜欢什么", "do": "翻翻这一周写下的卡片，圈出出现两次以上的东西：一种食物、一个人、一种天气、一个地方。", "more": "把它们写成一句「我是一个喜欢……的人」。", "jar": "observe", "min": 5}]}, {"id": "emo", "name": "情绪感受力", "who": "「我也说不清是什么情绪」", "sub": "注意到情绪、叫出它的名字、听听它在提醒什么。", "items": [{"id": "e1", "t": "一天三次心情温度计", "do": "起床、午饭、睡前，各给心情打一个 0 到 10 分，旁边写一个词，比如「6 分，有点累」。", "more": "看看三个分数之间发生了什么事。", "jar": "observe", "min": 2}, {"id": "e2", "t": "把「烦」拆开", "do": "下次觉得「烦」的时候停一下，它更接近哪一个：着急、委屈、失望、累，还是被打扰？选一个最像的。", "more": "如果两个都像，就都写下来，看哪个更多一点。", "jar": "hard", "min": 3}, {"id": "e3", "t": "情绪在身体哪里", "do": "有情绪冒出来时，找一找它在身体的哪个位置：胸口紧、胃里沉、肩膀硬，还是脸发热？", "more": "把手放在那个位置，呼吸三次，看看它有没有变化。", "jar": "hard", "min": 3}, {"id": "e4", "t": "只写摄像机拍得到的", "do": "选一件今天让你不太舒服的事，只写摄像机能拍到的部分：谁、在哪、说了什么、做了什么。先不写你怎么想。", "more": "写完再另起一行，写「我当时想的是……」，看看两段有什么不一样。", "jar": "hard", "min": 5}, {"id": "e5", "t": "这个情绪在提醒我什么", "do": "想一个最近的情绪，问它一句：你在提醒我在乎什么？比如生气可能是在乎公平，焦虑可能是在乎做好。", "more": "写下一件明天能为这份「在乎」做的小事。", "jar": "hard", "min": 5}, {"id": "e6", "t": "开心也要叫出名字", "do": "想今天一个开心的时刻，它更接近哪一种：轻松、安心、被认可、兴奋，还是感激？", "more": "再找一个，看看两种开心有什么不同。", "jar": "happy", "min": 3}, {"id": "e7", "t": "用对朋友的口气对自己说话", "do": "想想这周让你难受的一件事。如果是好朋友遇到这件事，你会对他说什么？把这句话写下来，再对自己说一遍。", "more": "把这句话存在手机里，下次难受时拿出来看。", "jar": "hard", "min": 5}]}, {"id": "self", "name": "看见自己", "who": "「我好像什么都没做成」", "sub": "把自己已经拥有的、已经做到的，一件件找回来。", "items": [{"id": "m1", "t": "今天做成的三件小事", "do": "写下今天做成的三件事，再小也算：按时起床、回了一条拖了很久的消息、好好吃了一顿饭。", "more": "每件后面补一句：我是怎么做到的？", "jar": "achieve", "min": 5}, {"id": "m2", "t": "一年前的我不会的事", "do": "想一件你现在会、但一年前还不会的事，可以是一个技能、一种说话方式，也可以是一个想通了的道理。", "more": "写下当时是怎么慢慢学会的。", "jar": "achieve", "min": 5}, {"id": "m3", "t": "有点怕，但还是做了", "do": "想一次最近「有点怕，但还是做了」的时刻，再小也算：先开口打招呼、在会上说了一句话、拒绝了一个不想做的事。", "more": "写下做之前最担心什么，后来发生了没有。", "jar": "brave", "min": 5}, {"id": "m4", "t": "别人谢过我什么", "do": "回想最近一次被人感谢，对方谢的是什么？那一刻你在想什么？", "more": "去聊天记录里翻一条别人对你说的好话，截图存下来。", "jar": "feedback", "min": 5}, {"id": "m5", "t": "我的一个好习惯", "do": "找一个你身上的好习惯，比如守时、会记得朋友的生日、睡前整理桌面。它是从什么时候开始的？", "more": "它帮你省下了什么、换来了什么？", "jar": "observe", "min": 5}, {"id": "m6", "t": "收下一句夸奖", "do": "今天有人夸你时，不说「哪有哪有」，只说「谢谢」。记下说完那一刻的感觉。", "more": "主动夸一个人一句具体的话，看看对方的反应。", "jar": "feedback", "min": 3}, {"id": "m7", "t": "写给这一周的自己", "do": "翻翻这周的卡片，给这一周的自己写一张小便条，从「这一周你……」开始。", "more": "把便条截图设成手机壁纸一天。", "jar": "achieve", "min": 10}]}, {"id": "rest", "name": "学会休息", "who": "「明明休息了，还是很累」", "sub": "分清自己是哪一种累，找到真正能让自己回血的休息。", "items": [{"id": "r1", "t": "一天里的三个小暂停", "do": "今天上午、下午、晚上各停一次，每次一分钟：什么都不做，只是坐着或站着，看看窗外。", "more": "每次暂停前后，给精神状态打个 0 到 10 分。", "jar": "observe", "min": 3}, {"id": "r2", "t": "我的累是哪一种", "do": "今天累的时候问自己：是身体累、脑子累、心累，还是和人相处累？选一个最像的。", "more": "给这种累配一种休息：身体累就躺一下，脑子累就去走走，心累就找人说说话。", "jar": "observe", "min": 3}, {"id": "r3", "t": "真休息和假休息", "do": "写下 3 件做完会更有精神的事，再写下 3 件看起来在休息、做完却更累的事，比如一直刷手机。", "more": "这周挑一件「真休息」，替换掉一次「假休息」。", "jar": "observe", "min": 5}, {"id": "r4", "t": "不带手机走十分钟", "do": "出门走十分钟，手机留在包里或家里。只是走，看看路上的东西。", "more": "回来后写下：走之前和走之后，身体有什么不一样？", "jar": "happy", "min": 10}, {"id": "r5", "t": "睡前早十分钟放下屏幕", "do": "今晚睡前，比平时早十分钟放下手机和电脑，用这十分钟洗漱、伸展，或者只是躺着。", "more": "连续三天都试一次，看看入睡有没有变化。", "jar": "observe", "min": 10}, {"id": "r6", "t": "允许自己什么都不做", "do": "给自己十五分钟，什么都不做，也不用觉得浪费时间。如果冒出「我应该去做点什么」，就对自己说：现在是休息时间。", "more": "做完写下：最难的是哪一刻？", "jar": "observe", "min": 15}, {"id": "r7", "t": "给下周排两段休息", "do": "打开日历，在下周找两段时间，各半小时，专门留给休息。像约会一样写上去。", "more": "写下你打算在这两段时间里做什么「真休息」。", "jar": "observe", "min": 5}]}], "scenes": [{"id": "wait", "name": "等待的时候", "sub": "排队、等电梯、等外卖", "items": [{"id": "w1", "t": "数形状", "do": "找一找眼前有几种形状，圆的、方的、三角的、弯的。", "more": "", "jar": "observe", "min": 1}, {"id": "w2", "t": "手里的重量", "do": "感受手里拿着的东西有多重、是凉的还是暖的。没拿东西，就感受两只手。", "more": "", "jar": "observe", "min": 1}, {"id": "w3", "t": "一个小善意", "do": "留意身边人的一个小动作，比如有人按住电梯门、有人让了一下路。", "more": "", "jar": "happy", "min": 2}]}, {"id": "commute", "name": "通勤路上", "sub": "地铁、公交、走路", "items": [{"id": "c1", "t": "路上的一个新东西", "do": "同一条路，找一样以前没注意过的：一块招牌、一棵树、一个新店。", "more": "", "jar": "observe", "min": 3}, {"id": "c2", "t": "一站路不看手机", "do": "只听车厢里的声音，或者看窗外。", "more": "", "jar": "observe", "min": 3}, {"id": "c3", "t": "想一件期待的小事", "do": "今天有什么小事是你有点期待的？一杯咖啡、见一个人、下班后的一件事。", "more": "", "jar": "happy", "min": 2}]}, {"id": "night", "name": "睡前", "sub": "关灯之前", "items": [{"id": "n1", "t": "今天的一个瞬间", "do": "闭上眼，让今天在脑子里快放一遍，停在最想留下的那一幕。", "more": "", "jar": "happy", "min": 3}, {"id": "n2", "t": "从脚到头说晚安", "do": "从脚开始，每个部位在心里说一句「辛苦了，可以休息了」，慢慢往上。", "more": "", "jar": "observe", "min": 5}, {"id": "n3", "t": "明天对自己好一点的一件事", "do": "只想一件，要小到一定做得到，比如早点吃午饭。", "more": "", "jar": "observe", "min": 2}]}, {"id": "storm", "name": "情绪上来的时候", "sub": "刚吵完架、很焦虑、正在内耗", "items": [{"id": "t1", "t": "先离开现场一分钟", "do": "喝口水、洗把脸，然后只写三行：发生了什么、我现在是什么情绪、我最在乎的是什么。", "more": "", "jar": "hard", "min": 3}, {"id": "t2", "t": "叫出五样东西的名字", "do": "看着周围，在心里一样一样叫出五样东西的名字，让注意力回到眼前。", "more": "", "jar": "hard", "min": 1}, {"id": "t3", "t": "前后各打一次分", "do": "先给情绪强度打个 0 到 10 分，做完上面任意一个练习再打一次。", "more": "", "jar": "hard", "min": 3}], "note": "如果难受很重、持续很久，找一个信任的人聊聊，或者找专业的心理咨询师。"}, {"id": "stuck", "name": "卡住、写不出来", "sub": "想写，但不知道写什么", "items": [{"id": "k1", "t": "只写一句话", "do": "今天只用一句话描述你的一天，写完就算数。", "more": "", "jar": "observe", "min": 1}, {"id": "k2", "t": "换成朋友来写", "do": "假如一个了解你的朋友来写你的今天，他会写什么？", "more": "", "jar": "observe", "min": 3}, {"id": "k3", "t": "接着一张旧卡片写", "do": "去「过往」里随手抽一张，接着它写一句「现在的我想对那时的自己说……」。", "more": "", "jar": "observe", "min": 3}]}]};
+
+// ---------- 练习 ----------
+const PSTORE = { get(){ return store.get('practice', { path:null, done:{}, like:{} }); }, set(v){ store.set('practice', v); } };
+const OVER = { // 练习写进这几个瓶子时，问题换成练习的打卡问题
+  observe:true, happy:true, achieve:true
+};
+function pracFind(id){
+  for(const p of PRACTICE.paths) for(let i=0;i<p.items.length;i++) if(p.items[i].id===id) return { it:p.items[i], group:p, day:i+1, kind:'path' };
+  for(const sc of PRACTICE.scenes) for(const it of sc.items) if(it.id===id) return { it, group:sc, kind:'scene' };
+  return null;
+}
+function renderPractice(){
+  const st = PSTORE.get(), box = $('pracBox'); box.innerHTML = '';
+  // 第一次：只问一个问题
+  if(!st.path){
+    const q = document.createElement('div'); q.className = 'pq';
+    q.innerHTML = '<h3>你最近最常有哪种感觉？</h3><p>选一个最像的，我们从这里开始练。以后随时能换。</p>';
+    PRACTICE.paths.forEach(p=>{ const b = document.createElement('button'); b.className = 'pqo'; b.textContent = p.who; b.onclick = ()=>{ st.path = p.id; PSTORE.set(st); renderPractice(); }; q.appendChild(b); });
+    box.appendChild(q);
+  } else {
+    const p = PRACTICE.paths.find(x=>x.id===st.path) || PRACTICE.paths[0];
+    const done = p.items.filter(it=>st.done[it.id]).length;
+    const hd = document.createElement('div'); hd.className = 'phd';
+    const h = document.createElement('h3'); h.textContent = `${p.name} · 第 ${Math.min(done+1, 7)} / 7 天`;
+    const sw = document.createElement('button'); sw.textContent = '换一条路'; sw.onclick = ()=>{ st.path = null; PSTORE.set(st); renderPractice(); };
+    hd.append(h, sw); box.appendChild(hd);
+    const sub = document.createElement('p'); sub.className = 'psub'; sub.textContent = p.sub; box.appendChild(sub);
+    const bar = document.createElement('div'); bar.className = 'pbar'; bar.innerHTML = `<i style="width:${Math.round(done/7*100)}%"></i>`; box.appendChild(bar);
+    const next = p.items.find(it=>!st.done[it.id]);
+    p.items.forEach((it, i)=>{
+      const b = document.createElement('button'); b.className = 'pday' + (st.done[it.id] ? ' done' : '') + (it===next ? ' today' : '');
+      const n = document.createElement('span'); n.className = 'pn'; n.textContent = `Day ${i+1}`;
+      const t = document.createElement('span'); t.className = 'pt'; t.textContent = it.t;
+      const m = document.createElement('span'); m.className = 'pm'; m.textContent = st.done[it.id] ? '做过了' : it===next ? '今天' : `${it.min} 分钟`;
+      b.append(n, t, m); b.onclick = ()=>openPrac(it.id); box.appendChild(b);
+    });
+    if(!next){ const d = document.createElement('p'); d.className = 'psub'; d.style.marginTop = '12px'; d.textContent = '这一条路走完啦。可以换一条，也可以挑喜欢的再做一次。'; box.appendChild(d); }
+  }
+  // 按场景
+  const hd2 = document.createElement('div'); hd2.className = 'phd'; const h2 = document.createElement('h3'); h2.textContent = '此刻的我在……'; hd2.appendChild(h2); box.appendChild(hd2);
+  const sub2 = document.createElement('p'); sub2.className = 'psub'; sub2.textContent = '正好有几分钟，或者情绪正好来了，挑一个就做。'; box.appendChild(sub2);
+  const chips = document.createElement('div'); chips.className = 'scs'; box.appendChild(chips);
+  const list = document.createElement('div'); list.className = 'scl'; list.id = 'scList'; box.appendChild(list);
+  PRACTICE.scenes.forEach(sc=>{
+    const b = document.createElement('button'); b.className = 'scb'; b.textContent = sc.name; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'scList');
+    b.onclick = ()=>{
+      const open = b.getAttribute('aria-expanded') === 'true';
+      chips.querySelectorAll('.scb').forEach(x=>x.setAttribute('aria-expanded','false'));
+      list.innerHTML = '';
+      if(open) return;
+      b.setAttribute('aria-expanded','true');
+      const s2 = document.createElement('p'); s2.className = 'psub'; s2.style.margin = '8px 2px 0'; s2.textContent = sc.sub; list.appendChild(s2);
+      // 「有点无聊」的排到后面
+      [...sc.items].sort((a,c)=>(st.like[a.id]==='boring') - (st.like[c.id]==='boring')).forEach(it=>{
+        const r = document.createElement('button'); r.className = 'pday' + (st.done[it.id] ? ' done' : '');
+        const t = document.createElement('span'); t.className = 'pt'; t.textContent = it.t;
+        const m = document.createElement('span'); m.className = 'pm'; m.textContent = `${it.min} 分钟 · ${TYPES[it.jar] ? TYPES[it.jar].name : ''}`;
+        r.append(t, m); r.onclick = ()=>openPrac(it.id); list.appendChild(r);
+      });
+      if(sc.note){ const n = document.createElement('p'); n.className = 'scn'; n.textContent = sc.note; list.appendChild(n); }
+    };
+    chips.appendChild(b);
+  });
+  // 刻意练习：每条 7 天，练一种能力
+  const hd3 = document.createElement('div'); hd3.className = 'phd'; const h3 = document.createElement('h3'); h3.textContent = '刻意练习'; hd3.appendChild(h3); box.appendChild(hd3);
+  const sub3 = document.createElement('p'); sub3.className = 'psub'; sub3.textContent = '每条 7 天，一天一个小练习，慢慢练出一种能力。点一条就开始。'; box.appendChild(sub3);
+  const grid = document.createElement('div'); grid.className = 'dlg'; box.appendChild(grid);
+  PRACTICE.paths.forEach(p=>{
+    const done = p.items.filter(it=>st.done[it.id]).length, cur = st.path === p.id;
+    const b = document.createElement('button'); b.className = 'dlc' + (cur ? ' cur' : ''); b.type = 'button';
+    const n = document.createElement('b'); n.textContent = p.name;
+    const d = document.createElement('small'); d.textContent = p.sub;
+    const bar = document.createElement('div'); bar.className = 'dlb'; bar.innerHTML = `<i style="width:${Math.round(done/7*100)}%"></i>`;
+    const c = document.createElement('span'); c.className = 'dln'; c.textContent = done ? `练了 ${done} / 7 天` : '7 天';
+    b.append(n, d, bar, c);
+    if(cur){ const t = document.createElement('span'); t.className = 'dlt'; t.textContent = '正在练'; b.appendChild(t); }
+    b.onclick = ()=>{ st.path = p.id; PSTORE.set(st); renderPractice(); $('practice').scrollTop = 0; };
+    grid.appendChild(b);
+  });
+}
+let pracTimer = null, pracFocus = null;
+function closePrac(){ clearInterval(pracTimer); $('pracSheet').classList.remove('on'); if(pracFocus) try{ pracFocus.focus(); }catch(e){} }
+$('pracSheet').addEventListener('click', e=>{ if(e.target.id==='pracSheet') closePrac(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('pracSheet').classList.contains('on')) closePrac(); });
+function openPrac(id){
+  const f = pracFind(id); if(!f) return;
+  const { it, group } = f, T = TYPES[it.jar];
+  pracFocus = document.activeElement;
+  const c = $('pracCard'); c.innerHTML = '';
+  const k = document.createElement('span'); k.className = 'pk'; k.textContent = f.kind==='path' ? `${group.name} · Day ${f.day} · 大约 ${it.min} 分钟` : `${group.name} · 大约 ${it.min} 分钟`;
+  const h = document.createElement('h3'); h.textContent = it.t;
+  const d = document.createElement('p'); d.className = 'pdo'; d.textContent = it.do;
+  c.append(k, h, d);
+  if(it.more){ const m = document.createElement('p'); m.className = 'pmore'; m.textContent = '想多做一点：' + it.more; c.appendChild(m); }
+  const tm = document.createElement('div'); tm.className = 'ptimer'; tm.hidden = true; tm.setAttribute('aria-live','off'); c.appendChild(tm);
+  const go1 = document.createElement('button'); go1.className = 'btn ghost'; go1.style.width = '100%'; go1.textContent = `开始，计时 ${it.min} 分钟`;
+  go1.onclick = ()=>{
+    clearInterval(pracTimer); let left = it.min*60; tm.hidden = false;
+    const tick = ()=>{ tm.textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`; if(left<=0){ clearInterval(pracTimer); tm.textContent = '时间到啦'; go1.textContent = '再计时一次'; } left--; };
+    tick(); pracTimer = setInterval(tick, 1000); go1.textContent = '重新计时';
+  };
+  const go2 = document.createElement('button'); go2.className = 'btn'; go2.style.cssText = 'width:100%;margin-top:10px';
+  go2.textContent = `做完了，写进${T ? T.name : '瓶子'}`;
+  go2.onclick = ()=>startPracWrite(it);
+  const no = document.createElement('button'); no.className = 'link'; no.style.cssText = 'display:block;margin:8px auto 0'; no.textContent = '先不做'; no.onclick = closePrac;
+  const note = document.createElement('p'); note.className = 'pnote'; note.textContent = '什么感觉都是正常的，觉得无聊也算。' + (group.note ? '\n' + group.note : '');
+  note.style.whiteSpace = 'pre-line';
+  c.append(go1, go2, no, note);
+  $('pracSheet').classList.add('on'); setTimeout(()=>go2.focus(), 60);
+}
+function startPracWrite(it){
+  closePrac();
+  setTab('home'); if(step !== 0) go(0);
+  window.__prac = { id: it.id, jar: it.jar, title: it.t,
+    over: OVER[it.jar] ? { evQ:['我刚才做了',['「'+it.t+'」'],'，那时候是什么感觉？'], hint:'写下做了什么、当时的感觉。什么感觉都是正常的，觉得无聊也算。',
+      feelQ:['我对自己有什么',['新发现'],'？'], feelHint:'没有也没关系，写「没有」就好。', feelPh:'原来我……' } : null };
+  type = it.jar; store.set('type', type); applyType(); go(1);
+}
+function pracFinished(){
+  const pr = window.__prac; if(!pr) return;
+  const st = PSTORE.get(); st.done[pr.id] = Date.now(); PSTORE.set(st);
+  const box = $('rLike'); box.hidden = false; box.innerHTML = '';
+  const t = document.createElement('div'); t.textContent = `「${pr.title}」这个练习，你喜欢吗？`; box.appendChild(t);
+  [['love','喜欢'],['ok','一般'],['boring','有点无聊']].forEach(([v, l])=>{
+    const b = document.createElement('button'); b.className = 'lk'; b.textContent = l; b.setAttribute('aria-pressed', String(st.like[pr.id]===v));
+    b.onclick = ()=>{ const s2 = PSTORE.get(); s2.like[pr.id] = v; PSTORE.set(s2); box.querySelectorAll('.lk').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); };
+    box.appendChild(b);
+  });
+  window.__prac = null;
+}
+// 不写了直接回瓶子时，退出练习模式
+{ const _go = go; go = function(i){ if(i===0 && window.__prac && !$('ritual').classList.contains('on')) { window.__prac = null; } if(i===0){ $('rLike').hidden = true; } return _go(i); }; }
+
+const SCI = {"happy": {"q": "为什么记下好事，人会更容易看见好事？", "p": ["心理学家塞利格曼和同事 2005 年做过一个随机对照实验：每天晚上写下三件顺利的事，再写下它们为什么会发生，坚持一周。之后半年里，这些人的幸福感都比之前高。", "后来有人重复了这个实验，幸福感同样提高了，不过对抑郁情绪的改善没有原来以为的那么大。", "幸福日记每天放进一个美好瞬间，再写下当时的感受，练的就是「注意到好事」这件事。"], "src": "Seligman, Steen, Park, Peterson（2005），《美国心理学家》；Mongrain, Anselmo-Matthews（2012），重复研究"}, "achieve": {"q": "很小的事，也值得记成成就吗？", "p": ["哈佛商学院的阿马比尔和克雷默收集了 238 个人、大约一万二千篇工作日记，想看看什么会让一天过得好。", "答案很明确：在所有好事里，影响最大的是「在有意义的事上往前走了一点」，哪怕只是很小的一步。", "他们还发现，挫折带来的负面影响，比进展带来的正面影响强两到三倍。所以更要把小进展记下来，不然它们很容易被一次挫折盖过去。"], "src": "Amabile, Kramer（2011），《进步原则》"}, "brave": {"q": "为什么要记下「有点怕，但还是做了」？", "p": ["心理学家班杜拉提出过「自我效能感」，意思是相信自己能做到某件事。", "这份相信有四个来源：自己做成过、看别人做成、别人鼓励、身体和情绪的状态。其中最有力的是第一个，因为亲身做成过，是「我能」最真实的证据。", "勇敢日记里的每一次，都是在给「我能」攒证据。下次再害怕时，翻出来看看。"], "src": "Bandura（1977, 1997），自我效能理论"}, "hard": {"q": "给情绪起个名字，它会小一点吗？", "p": ["会的。加州大学洛杉矶分校的利伯曼 2007 年用脑成像做过研究：人在看让人不舒服的图片时，如果用一个词说出情绪，比如「生气」，大脑里负责拉警报的杏仁核反应会变弱。", "心理学家彭尼贝克几十年的研究也发现，把难受的经历写下来，常常能带来身心上的改善。关键不只是发泄，而是借着写，更理解自己的情绪。", "如果难受很重、持续很久，写作不能替代帮助。找一个信任的人聊聊，或者找专业的心理咨询师。"], "src": "Lieberman 等（2007），《心理科学》；Pennebaker（1997），《心理科学》；Smyth（1998）"}, "observe": {"q": "只是看见，为什么有用？", "p": ["心理学家贝尔和同事把几份正念问卷放在一起分析，发现正念可以拆成五个方面：观察、描述、有觉知地行动、不评判、不起反应。", "这五个方面都会随着练习发生变化，不是天生固定的。", "观察日记练的是最前面两个：先注意到，再用自己的话说出来。不用判断好坏，只是看见「原来我是这样的」。"], "src": "Baer 等（2006），《评估》；Baer, Gu, Strauss，正念五因素问卷"}, "feedback": {"q": "别人眼里的我，为什么值得收集？", "p": ["密歇根大学的研究者设计过一个「映照最佳自我」练习：请身边几个人讲讲你状态最好时的具体故事，再把这些故事整理成一幅「最好的我」的画像。", "它能帮人发现一些自己没意识到的长处。很多时候，别人比我们自己更早看见。", "他人反馈这个瓶子，就是把这些好话一条条收起来。哪天怀疑自己时，它们会是很好的提醒。"], "src": "Roberts 等（2005），《哈佛商业评论》"}};
+// ---------- 科普 ----------
+function renderSci(){
+  const row = $('sciRow'); if(!row) return; row.innerHTML = '';
+  Object.entries(SCI).forEach(([k, c])=>{
+    const T = TYPES[k]; if(!T) return;
+    const b = document.createElement('button'); b.className = 'scic'; b.type = 'button';
+    b.style.setProperty('--t', T.tint); b.style.setProperty('--d', T.deep);
+    const sm = document.createElement('small'); sm.textContent = T.name;
+    const q = document.createElement('b'); q.textContent = c.q;
+    const go1 = document.createElement('span'); go1.textContent = '读一读 ›';
+    b.append(sm, q, go1); b.onclick = ()=>openSci(k); row.appendChild(b);
+  });
+}
+function openSci(k){
+  const c = SCI[k], T = TYPES[k]; if(!c || !T) return;
+  pracFocus = document.activeElement;
+  const box = $('pracCard'); box.innerHTML = '';
+  const kk = document.createElement('span'); kk.className = 'pk'; kk.textContent = `${T.name} · 科普`; kk.style.color = T.accent;
+  const h = document.createElement('h3'); h.textContent = c.q;
+  box.append(kk, h);
+  c.p.forEach(t=>{ const p = document.createElement('p'); p.className = 'sp'; p.textContent = t; box.appendChild(p); });
+  const src = document.createElement('p'); src.className = 'ssrc'; src.textContent = '出处：' + c.src; box.appendChild(src);
+  const ok = document.createElement('button'); ok.className = 'btn'; ok.style.cssText = 'width:100%;margin-top:14px'; ok.textContent = '知道了'; ok.onclick = closePrac;
+  box.appendChild(ok);
+  $('pracSheet').classList.add('on'); setTimeout(()=>ok.focus(), 60);
+}
+$('sciLink').onclick = ()=>openSci(type);
+{ const _at = applyType; applyType = function(){ const r = _at.apply(this, arguments); $('sciLink').hidden = !SCI[type]; return r; }; }
+renderSci();
+
+const TOOLS = [{"id": "cool", "name": "情绪降温", "sub": "很生气、很委屈、很焦虑的时候", "color": "#5b7f86", "tint": "#e3edef", "note": "如果难受很重、持续很久，找一个信任的人聊聊，或者找专业的心理咨询师。", "items": [{"id": "breath", "t": "呼气比吸气长", "min": 1, "desc": "用呼吸让身体慢下来", "breath": true, "jar": "hard", "steps": [["先坐好或站稳，肩膀放下来", 5], ["吸气，数到 4", 4], ["慢慢呼气，数到 6", 6], ["吸气，数到 4", 4], ["慢慢呼气，数到 6", 6], ["吸气，数到 4", 4], ["慢慢呼气，数到 6", 6], ["吸气，数到 4", 4], ["慢慢呼气，数到 6", 6], ["吸气，数到 4", 4], ["慢慢呼气，数到 6", 6], ["吸气，数到 4", 4], ["慢慢呼气，数到 6", 6], ["好了，感受一下现在的身体", 5]]}, {"id": "name", "t": "给情绪起名字", "min": 2, "desc": "说出来，它就小一点", "jar": "hard", "steps": [["停一下，问自己：我现在是什么情绪？", 15], ["试着用一个词说出来：生气、委屈、害怕、失望，还是累？", 20], ["给它的强度打个分，0 到 10", 15], ["在心里对自己说：「我现在感到____，这很正常。」", 20], ["再打一次分，看看有没有变化", 15]]}, {"id": "hug", "t": "给自己一个安抚", "min": 1, "desc": "用手告诉身体：我在这里", "jar": "hard", "steps": [["把一只手放在胸口，另一只手放在肚子上", 10], ["感受手掌的温度，慢慢呼吸", 20], ["在心里对自己说一句：「辛苦了，我在。」", 15], ["再待一会儿，什么都不用做", 15]]}]}, {"id": "charge", "name": "疲惫充电", "sub": "累了、脑子转不动的时候", "color": "#a9772a", "tint": "#f7ecd4", "items": [{"id": "eyes", "t": "闭眼三分钟", "min": 3, "desc": "放下手机，什么都不做", "jar": "observe", "steps": [["把手机扣在桌上，靠着椅背坐好", 10], ["闭上眼睛，让肩膀和下巴松开", 20], ["只听身边的声音，不用去想它们是什么", 60], ["如果冒出念头，让它飘过去就好", 60], ["慢慢睁开眼睛，先看看远处", 30]]}, {"id": "stretch", "t": "肩颈伸展", "min": 2, "desc": "站起来，活动一下", "jar": "observe", "steps": [["站起来，双手举过头顶，向上伸", 15], ["肩膀向后转 5 圈", 15], ["头慢慢倒向左边，停住", 15], ["头慢慢倒向右边，停住", 15], ["双手在背后交握，胸口打开", 15], ["走到窗边，看看远处的东西", 25]]}, {"id": "water", "t": "一杯水的休息", "min": 2, "desc": "让自己离开座位一小会儿", "jar": "observe", "steps": [["起身，去倒一杯水", 30], ["慢慢喝，感受水的温度", 30], ["喝完先别急着回去，原地站一会儿", 30], ["问问自己：接下来最想先做哪一件小事？", 30]]}]}, {"id": "sleep", "name": "放松助眠", "sub": "睡不着、脑子停不下来的时候", "color": "#4a6d8c", "tint": "#e3ebf2", "items": [{"id": "scan", "t": "从脚到头放松", "min": 5, "desc": "躺着做，做着做着可能就睡着了", "jar": "observe", "steps": [["平躺，手放在身体两侧，闭上眼睛", 20], ["感受双脚，让它们变重、变松", 30], ["感受小腿和膝盖，松开", 30], ["感受大腿和腰，让身体往床里沉", 30], ["感受肚子和胸口，随着呼吸起伏", 40], ["感受肩膀、手臂、手指，松开", 40], ["感受脸：额头、眼睛、下巴，都松开", 40], ["让整个身体都交给床", 70]]}, {"id": "count", "t": "数呼吸", "min": 3, "desc": "数到 10 再从 1 开始", "jar": "observe", "steps": [["闭上眼，自然地呼吸", 15], ["每呼一口气，心里数一个数", 30], ["数到 10，再从 1 开始", 60], ["数乱了也没关系，从 1 重新来", 75]]}, {"id": "dump", "t": "把明天的事写下来", "min": 3, "desc": "写下来，脑子就不用一直记着", "jar": "observe", "write": true, "steps": [["拿一张纸或打开备忘录", 15], ["把明天要做的事、担心的事，想到什么写什么", 120], ["写完告诉自己：都在这里了，明天再说", 20]]}]}, {"id": "go", "name": "动力激活", "sub": "不想动、拖着的时候", "color": "#c4654a", "tint": "#fbe7dc", "items": [{"id": "two", "t": "只做两分钟", "min": 2, "desc": "先开始，做不完也算", "jar": "achieve", "steps": [["想一件你一直在拖的事", 15], ["只做它的前两分钟，时间到了可以停", 120], ["停下来看看：要不要再多做两分钟？", 15]]}, {"id": "tiny", "t": "拆到最小一步", "min": 2, "desc": "小到不可能做不到", "jar": "achieve", "steps": [["想一件让你有压力的事", 15], ["问自己：它的第一步是什么？", 25], ["再小一点：这一步的第一个动作是什么？比如「打开文档」", 30], ["现在就去做这一个动作", 50]]}, {"id": "recall", "t": "想起一次做成的事", "min": 2, "desc": "给自己一点底气", "jar": "brave", "steps": [["想一次你以为做不到、最后做成了的事", 30], ["那时候你是怎么开始的？", 30], ["你身上的什么，让你做成了？", 30], ["带着这一点，去做现在这件事", 20]]}]}];
+// ---------- 此刻我需要：小工具 ----------
+function renderTools(){
+  const g = $('toolGrid'); if(!g) return; g.innerHTML = '';
+  TOOLS.forEach(c=>{
+    const b = document.createElement('button'); b.className = 'tcard'; b.type = 'button';
+    b.style.setProperty('--t', c.tint); b.style.setProperty('--d', c.color);
+    const n = document.createElement('b'); n.textContent = c.name; const sb = document.createElement('span'); sb.textContent = c.sub;
+    b.append(n, sb); b.onclick = ()=>openToolCat(c.id); g.appendChild(b);
+  });
+}
+let toolTimer = null;
+function stopTool(){ clearTimeout(toolTimer); toolTimer = null; }
+function openToolCat(cid){
+  stopTool();
+  const c = TOOLS.find(x=>x.id===cid); if(!c) return;
+  if(!$('pracSheet').classList.contains('on')) pracFocus = document.activeElement;
+  const box = $('pracCard'); box.innerHTML = '';
+  const k = document.createElement('span'); k.className = 'pk'; k.style.color = c.color; k.textContent = '此刻我需要';
+  const h = document.createElement('h3'); h.textContent = c.name;
+  const sub = document.createElement('p'); sub.className = 'psub'; sub.textContent = c.sub;
+  box.append(k, h, sub);
+  c.items.forEach(it=>{
+    const b = document.createElement('button'); b.className = 'titem'; b.type = 'button';
+    const tt = document.createElement('span'); tt.className = 'tt';
+    const n = document.createElement('b'); n.textContent = it.t; const d = document.createElement('small'); d.textContent = it.desc;
+    tt.append(n, d); const m = document.createElement('em'); m.textContent = `约 ${it.min} 分钟`;
+    b.append(tt, m); b.onclick = ()=>playTool(c, it); box.appendChild(b);
+  });
+  if(c.note){ const n = document.createElement('p'); n.className = 'pnote'; n.textContent = c.note; box.appendChild(n); }
+  const no = document.createElement('button'); no.className = 'link'; no.style.cssText = 'display:block;margin:10px auto 0'; no.textContent = '关上'; no.onclick = ()=>{ stopTool(); closePrac(); };
+  box.appendChild(no);
+  $('pracSheet').classList.add('on'); setTimeout(()=>{ const f = box.querySelector('.titem'); if(f) f.focus(); }, 60);
+}
+function playTool(c, it){
+  stopTool();
+  const box = $('pracCard'); box.innerHTML = ''; box.style.setProperty('--c', c.color); box.style.setProperty('--t', c.tint);
+  const k = document.createElement('span'); k.className = 'pk'; k.style.color = c.color; k.textContent = c.name;
+  const h = document.createElement('h3'); h.textContent = it.t;
+  const wrap = document.createElement('div'); wrap.className = 'tplay';
+  const circle = document.createElement('div'); circle.className = 'tbreath'; circle.hidden = !it.breath; circle.setAttribute('aria-hidden','true');
+  const step = document.createElement('p'); step.className = 'tstep'; step.setAttribute('aria-live','polite');
+  const cnt = document.createElement('p'); cnt.className = 'tcount';
+  const dots = document.createElement('div'); dots.className = 'tdot'; dots.setAttribute('aria-hidden','true');
+  wrap.append(circle, step, cnt, dots);
+  const ctrl = document.createElement('button'); ctrl.className = 'btn ghost'; ctrl.style.cssText = 'width:100%;margin-top:14px'; ctrl.textContent = '暂停';
+  const back = document.createElement('button'); back.className = 'link'; back.style.cssText = 'display:block;margin:8px auto 0'; back.textContent = '换一个'; back.onclick = ()=>openToolCat(c.id);
+  box.append(k, h, wrap, ctrl, back);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = Math.min(it.steps.length, 14);
+  for(let i=0;i<N;i++) dots.appendChild(document.createElement('i'));
+  let i = 0, left = 0, paused = false;
+  const show = ()=>{
+    const [txt, sec] = it.steps[i]; step.textContent = txt; left = sec;
+    [...dots.children].forEach((d,j)=>d.classList.toggle('on', j === Math.min(i, N-1)));
+    if(it.breath && !reduce){ circle.className = 'tbreath' + (/吸气/.test(txt) ? ' in' : /呼气/.test(txt) ? ' out' : ''); }
+  };
+  const tick = ()=>{
+    if(paused) return;
+    cnt.textContent = `${left} 秒`;
+    if(left <= 0){ i++; if(i >= it.steps.length) return finish(); show(); cnt.textContent = `${left} 秒`; }
+    left--; toolTimer = setTimeout(tick, 1000);
+  };
+  ctrl.onclick = ()=>{ paused = !paused; ctrl.textContent = paused ? '继续' : '暂停'; if(!paused){ clearTimeout(toolTimer); tick(); } };
+  const finish = ()=>{
+    stopTool(); circle.hidden = true; dots.remove();
+    step.textContent = '做完了。现在感觉怎么样？'; cnt.textContent = '好一点、没变化，都没关系。';
+    ctrl.remove(); back.remove();
+    const T = TYPES[it.jar];
+    if(T){
+      const w = document.createElement('button'); w.className = 'btn'; w.style.cssText = 'width:100%;margin-top:14px'; w.textContent = `想写两句？写进${T.name}`;
+      w.onclick = ()=>{ closePrac(); startPracWrite({ id: 'tool-' + it.id, jar: it.jar, t: it.t }); };
+      box.appendChild(w);
+    }
+    const again = document.createElement('button'); again.className = 'btn ghost'; again.style.cssText = 'width:100%;margin-top:10px'; again.textContent = '再做一次'; again.onclick = ()=>playTool(c, it);
+    const done = document.createElement('button'); done.className = 'link'; done.style.cssText = 'display:block;margin:8px auto 0'; done.textContent = '好了'; done.onclick = closePrac;
+    box.append(again, done);
+  };
+  $('pracSheet').classList.add('on');
+  show(); tick(); setTimeout(()=>ctrl.focus(), 60);
+}
+{ const _cp = closePrac; closePrac = function(){ stopTool(); return _cp.apply(this, arguments); }; }
+renderTools();
 </script>
 </body>
 </html>
